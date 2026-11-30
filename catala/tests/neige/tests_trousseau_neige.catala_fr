@@ -1,0 +1,503 @@
+> Usage de Trousseau_neige
+> Usage de Presta_Exception
+
+# Cas N°1 : enfant éligible avec quotient familial bas (QF < 621€)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_bas:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_bas:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 150,20€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°2 : enfant éligible avec quotient familial dans tranche 2 (621-780€)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_tranche2:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_tranche2:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 700 €
+      -- centre_agréé: vrai
+    }
+  assertion (calcul.aide = 125,00€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°3 : enfant éligible avec quotient familial dans tranche 3 (781-930€)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_tranche3:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_tranche3:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 850 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 100,95€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°4 : famille aisée (QF > 1400€) - inéligible
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_famille_aisée:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_famille_aisée:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 1500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 0€)
+  assertion (calcul.inéligibilité = [Quotient_Familial_inéligible contenu vrai])
+```
+
+# Cas N°5 : enfant trop âgé (plus de 18 ans au début du séjour)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_enfant_trop_agé:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_enfant_trop_agé:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2000-01-31|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+  assertion (|2000-01-31| + 18 an <= |2025-09-01|)
+  assertion (calcul.aide = 0€)
+  assertion (calcul.inéligibilité = [Enfant_trop_agé contenu vrai])
+```
+
+# Cas N°6 : enfant trop jeune (moins de 4 ans au début du séjour)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_enfant_trop_jeune:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_enfant_trop_jeune:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2022-02-02|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 0€)
+  assertion (calcul.inéligibilité = [Enfant_trop_jeune contenu vrai])
+```
+
+# Cas N°7 : déjà perçu cette année scolaire
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_déjà_perçu:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_déjà_perçu:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: vrai
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 0€)
+  assertion (calcul.inéligibilité = [Déjà_perçu contenu vrai])
+```
+
+# Cas N°8 : centre non agréé
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_centre_non_agréé:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_centre_non_agréé:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: faux
+    }
+
+  assertion (calcul.aide = 0€)
+  assertion (calcul.inéligibilité = [Centre_non_agréé contenu vrai])
+```
+
+# Cas N°9 : prise en charge totale par un autre organisme
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_prise_en_charge_totale:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_prise_en_charge_totale:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 500 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 0€)
+  assertion (calcul.inéligibilité = [Autre_organisme_financeur contenu vrai])
+```
+
+# Cas N°10 : prise en charge partielle par un autre organisme
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_prise_en_charge_partielle:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_prise_en_charge_partielle:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 200 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 150,20€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°11 : montant déboursé inférieur à l'aide calculée
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_montant_inférieur:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_montant_inférieur:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 100 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 100€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°12 : quotient familial dans tranche 4 (931-1090€)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_tranche4:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_tranche4:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 1000 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 89,45€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°13 : quotient familial dans tranche 5 (1091-1250€)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_tranche5:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_tranche5:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 1100 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 79,15€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°14 : quotient familial dans tranche 6 (1251-1400€)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_tranche6:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_tranche6:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 1300 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 65,45€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°15 : enfant à la limite des 18 ans (17 ans et 364 jours) - éligible
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_enfant_limite_18_ans:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_enfant_limite_18_ans:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2008-02-21|
+      -- date_debut_sejour: |2026-02-20|
+      -- date_fin_séjour: |2026-02-20|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 150,20€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°16 : enfant à la limite des 4 ans (4 ans exactement au début de l'année scolaire) - éligible
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_enfant_limite_4_ans:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_enfant_limite_4_ans:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2021-09-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 500 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 150,20€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°17 : combinaison de prise en charge partielle et montant déboursé limité
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_combinaison:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_combinaison:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 200 €
+      -- montant_pris_en_charge_par_autre_organisme: 100 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 700 €
+      -- centre_agréé: vrai
+    }
+  assertion (calcul.aide = 100€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°18 : quotient familial à la limite supérieure de la tranche 1 (620€)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_limite_tranche1:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_limite_tranche1:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 620 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 150,20€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°19 : quotient familial à la limite inférieure de la tranche 2 (621€)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_limite_tranche2:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_limite_tranche2:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 621 €
+      -- centre_agréé: vrai
+    }
+  assertion (calcul.aide = 125,00€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°20 : quotient familial à 1400€ (limite supérieure éligible)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_limite_1400:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_limite_1400:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 1400 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 65,45€)
+  assertion (calcul.inéligibilité = [])
+```
+
+# Cas N°21 : quotient familial à 1401€ (premier inéligible)
+
+```catala
+#[test]
+déclaration champ d'application TestTrousseauNeige_QF_limite_1401:
+  résultat calcul contenu Trousseau_neige.CalculTrousseauNeige
+
+champ d'application TestTrousseauNeige_QF_limite_1401:
+  définition calcul égal à
+    résultat de Trousseau_neige.CalculTrousseauNeige avec {
+      -- date_naissance: |2015-01-01|
+      -- date_debut_sejour: |2026-02-01|
+      -- date_fin_séjour: |2026-02-28|
+      -- montant_déboursé: 500 €
+      -- montant_pris_en_charge_par_autre_organisme: 0 €
+      -- déjà_perçu_cette_année_scolaire: faux
+      -- quotient_familial: 1401 €
+      -- centre_agréé: vrai
+    }
+
+  assertion (calcul.aide = 0€)
+  assertion (calcul.inéligibilité = [Quotient_Familial_inéligible contenu vrai])
+```

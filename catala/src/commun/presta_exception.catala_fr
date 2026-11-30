@@ -15,4 +15,5 @@ déclaration énumération Presta_Exception:
   -- Centre_non_agréé contenu booléen
   -- Quotient_Familial_inéligible contenu booléen
   -- Autre_organisme_financeur contenu booléen
+  -- Déjà_perçu contenu booléen
 ```

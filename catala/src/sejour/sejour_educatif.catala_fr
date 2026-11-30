@@ -88,7 +88,7 @@ champ d'application CalculSéjourÉducatif:
     sinon 0 €
 
   définition inéligibilité état famille_aisée égal à
-    si quotient_familial > 1400 €
+    si quotient_familial >= 1401 €
     alors inéligibilité ++ [Quotient_Familial_inéligible contenu vrai] sinon inéligibilité
 
   définition aide état défaut
