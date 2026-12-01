@@ -143,7 +143,7 @@ pour les achats d'équipement destinés à l'enfant pour le séjour concerné).
 
 ```catala
 champ d'application CalculTrousseauNeige:
-  étiquette aide_par_defaut définition aide état minoré égal à
+  définition aide état minoré égal à
     soit reste_a_charge égal à Argent.max de 0 €, (montant_déboursé - montant_pris_en_charge_par_autre_organisme) dans
   Argent.min de reste_a_charge, aide
   définition inéligibilité état autre_organisme égal à

@@ -1,0 +1,358 @@
+> Usage de Séjour_maison_repos
+> Usage de Presta_Exception
+
+# Cas N°1 : séjour en maison de repos éligible - un enfant
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_un_enfant:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_un_enfant:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.durée_éligible = 10)
+  assertion (calcul.enfants_éligibles = [|2024-01-01|])
+  assertion (calcul.taux_jour = 26,16€)
+  assertion (calcul.aide = 261,60€)
+```
+
+# Cas N°2 : séjour éligible - plusieurs enfants
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_plusieurs_enfants:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_plusieurs_enfants:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|; |2023-05-15|; |2022-12-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.durée_éligible = 10)
+  assertion (calcul.enfants_éligibles = [|2024-01-01|; |2023-05-15|; |2022-12-01|])
+  assertion (calcul.taux_jour = 26,16€)
+  assertion (calcul.aide = 784,80€)
+```
+
+# Cas N°3 : prescription médicale manquante
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_prescription_manquante:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_prescription_manquante:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: faux
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+
+  assertion (calcul.enfants_éligibles = [|2024-01-01|])
+  assertion (calcul.inéligibilité = [Prescription_médicale_manquante contenu vrai])
+  assertion (calcul.aide = 0€)
+```
+
+# Cas N°4 : établissement non agréé
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_etablissement_non_agree:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_etablissement_non_agree:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: faux
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [Établissement_non_agréé contenu vrai])
+  assertion (calcul.aide = 0€)
+```
+
+# Cas N°5 : enfant trop âgé (5 ans ou plus)
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_enfant_trop_agé:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_enfant_trop_agé:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2021-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.enfants_éligibles = [])
+  assertion (calcul.aide = 0€)
+```
+
+# Cas N°6 : enfant exactement 5 ans au début du séjour
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_enfant_5_ans:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_enfant_5_ans:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2021-02-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.enfants_éligibles = [|2021-02-01|])
+  assertion (calcul.taux_jour = 26,16€)
+  assertion (calcul.aide = 261,60€)
+```
+
+# Cas N°7 : maximum année civile atteint
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_maximum_année_civile:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_maximum_année_civile:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 35
+    }
+  assertion (calcul.inéligibilité = [Déjà_perçu contenu vrai])
+  assertion (calcul.durée_éligible = 0)
+  assertion (calcul.aide = 0€)
+```
+
+# Cas N°8 : durée partielle éligible (maximum année civile partiellement atteint)
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_durée_partielle:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_durée_partielle:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 20
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 20
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.durée_éligible = 15)
+  assertion (calcul.aide = 392,40€)
+```
+
+# Cas N°9 : durée de séjour supérieure au maximum restant
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_durée_supérieure_maximum:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_durée_supérieure_maximum:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 50
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 10
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.durée_éligible = 25)
+  assertion (calcul.aide = 654,00€)
+```
+
+# Cas N°10 : mélange d'enfants éligibles et non éligibles
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_enfants_mix:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_enfants_mix:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|; |2021-01-01|; |2023-06-15|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.enfants_éligibles = [|2024-01-01|; |2023-06-15|])
+  assertion (calcul.aide = 523,20€)
+```
+
+# Cas N°11 : aucun enfant éligible
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_aucun_enfant_éligible:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_aucun_enfant_éligible:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2020-01-01|; |2019-05-15|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.enfants_éligibles = [])
+  assertion (calcul.aide = 0€)
+```
+
+# Cas N°12 : plusieurs inéligibilités combinées
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_plusieurs_inéligibilités:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_plusieurs_inéligibilités:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: faux
+      -- établissement_agréé: faux
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 35
+    }
+  assertion (calcul.inéligibilité = [Établissement_non_agréé contenu vrai; Prescription_médicale_manquante contenu vrai; Déjà_perçu contenu vrai])
+  assertion (calcul.aide = 0€)
+```
+
+# Cas N°13 : séjour de 0 jour
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_durée_zero:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_durée_zero:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 0
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.durée_éligible = 0)
+  assertion (calcul.aide = 0€)
+```
+
+# Cas N°14 : liste vide d'enfants
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_aucun_enfant:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_aucun_enfant:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: []
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.enfants_éligibles = [])
+  assertion (calcul.aide = 0€)
+```
+
+# Cas N°15 : maximum année civile exactement atteint
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_maximum_exact:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_maximum_exact:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 35
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2024-01-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.durée_éligible = 35)
+  assertion (calcul.aide = 915,60€)
+```
+
+# Cas N°16 : enfant né le jour du début du séjour - éligible
+
+```catala
+#[test]
+déclaration champ d'application TestSejourMaisonRepos_enfant_né_au_début:
+  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+
+champ d'application TestSejourMaisonRepos_enfant_né_au_début:
+  définition calcul égal à
+    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+      -- prescription_médicale: vrai
+      -- établissement_agréé: vrai
+      -- durée_séjour: 10
+      -- date_début_séjour: |2026-02-01|
+      -- date_naissance_enfants: [|2026-02-01|]
+      -- nb_jours_déjà_pris_en_charge_année_civile: 0
+    }
+  assertion (calcul.inéligibilité = [])
+  assertion (calcul.enfants_éligibles = [|2026-02-01|])
+  assertion (calcul.aide = 261,60€)
+```

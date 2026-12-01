@@ -16,4 +16,7 @@ déclaration énumération Presta_Exception:
   -- Quotient_Familial_inéligible contenu booléen
   -- Autre_organisme_financeur contenu booléen
   -- Déjà_perçu contenu booléen
+  -- Prescription_médicale_manquante contenu booléen
+  -- Établissement_non_agréé contenu booléen
+
 ```

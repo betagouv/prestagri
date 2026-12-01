@@ -14,6 +14,6 @@ target_dir   = "_target"   # Définit où sortir les fichiers finaux des cibles.
 
 [[target]]
 name     = "prestagri_catala"
-modules  = [ "Quotient_familial", "Aide_scolarite", "Handicap_moins_20_ans", "Sejour_loisir_sans_hebergement", "Centre_de_vacances_avec_hebergement", "Trousseau_neige"]
+modules  = [ "Quotient_familial", "Aide_scolarite", "Handicap_moins_20_ans", "Sejour_loisir_sans_hebergement", "Centre_de_vacances_avec_hebergement", "Trousseau_neige", "Séjour_maison_repos"]
 tests    = [ "tests/commun", "tests/aide_scolarite", "tests/enfance_handicapee", "tests/sejour", "tests/neige" ]
 backends = [ "python" ]

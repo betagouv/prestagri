@@ -1,0 +1,120 @@
+> Module Séjour_maison_repos
+> Usage de Presta_Exception
+
+# ALLOCATION AUX PARENTS SÉJOURNANT EN MAISON DE REPOS ACCOMPAGNÉS DE LEUR(S) ENFANT(S)
+
+```catala-metadata
+déclaration champ d'application CalculSéjourRepos:
+  entrée prescription_médicale contenu booléen
+  entrée établissement_agréé contenu booléen
+  entrée durée_séjour contenu entier
+  entrée date_début_séjour contenu date
+  entrée date_naissance_enfants contenu liste de date
+  entrée nb_jours_déjà_pris_en_charge_année_civile contenu entier
+  résultat inéligibilité contenu liste de Presta_Exception
+     état base
+     état établissement_non_agréée
+     état prescription_médicale_manquante
+     état déjà_perçu
+  résultat durée_éligible contenu entier
+  résultat enfants_éligibles contenu liste de date
+  résultat taux_jour contenu argent
+  résultat aide contenu argent
+   état défaut
+   état plusieurs_enfants
+```
+
+## Objet :
+Prestation accordée aux agents qui effectuent un séjour en maison de repos ou de convalescence, accompagnés
+de leur enfant.
+
+## Montant au 1er janvier 2026 :
+26,16 € par jour et par parent
+
+```catala
+champ d'application CalculSéjourRepos:
+  définition inéligibilité état base égal à []
+  définition taux_jour égal à 26,16€
+
+  définition aide état défaut
+    sous condition (nombre de inéligibilité) > 0
+    conséquence égal à 0 €
+  définition aide état défaut
+    sous condition (nombre de inéligibilité) = 0
+    conséquence égal à durée_éligible*taux_jour
+```
+
+### Information destinée à l’administration / aux services :
+N° compte PCE à utiliser dans Chorus : 6471220000
+Prestations facultatives d'action sociale :
+aides aux mères et aux familles
+
+## Bénéficiaires :
+- ceux énumérés aux dispositions générales ;
+- aucune condition d'indice ou de ressources n'est exigée.
+
+##Conditions d'attribution :
+- Le séjour résulte d'une prescription médicale ;
+```catala
+champ d'application CalculSéjourRepos:
+  définition inéligibilité état prescription_médicale_manquante
+    égal à
+      si non prescription_médicale
+      alors inéligibilité ++ [Prescription_médicale_manquante contenu vrai]
+      sinon inéligibilité
+```
+- Le séjour se réalise dans un établissement agréé par la sécurité sociale ;
+```catala
+champ d'application CalculSéjourRepos:
+  définition inéligibilité état établissement_non_agréée
+    égal à
+      si non établissement_agréé
+      alors inéligibilité ++ [Établissement_non_agréé contenu vrai]
+      sinon inéligibilité
+```
+
+- L'enfant doit être âgé de moins de 5 ans au premier jour du séjour.
+```catala
+champ d'application CalculSéjourRepos:
+  définition enfants_éligibles égal à
+     liste de date_naissance parmi date_naissance_enfants tel que ((date_naissance + 5 an) >= date_début_séjour)
+```
+
+- L'agent peut être accompagné de plusieurs de ses enfants âgés de moins de 5 ans, dans ce cas, la prestation
+est accordée au titre de chacun des enfants ;
+
+```catala
+champ d'application CalculSéjourRepos:
+  ## 0 si aucun enfant de moins de 5 ans ou inéligible
+  définition aide état plusieurs_enfants égal à (nombre de enfants_éligibles)*aide
+```
+
+- La durée de prise en charge ne peut dépasser 35 jours par an.
+
+```catala
+champ d'application CalculSéjourRepos:
+  définition durée_éligible égal à
+    soit jours_restants égal à Entier.max de 0, (35 - nb_jours_déjà_pris_en_charge_année_civile) dans
+    Entier.min de durée_séjour, jours_restants
+  définition inéligibilité état déjà_perçu
+    égal à
+      si (nb_jours_déjà_pris_en_charge_année_civile >= 35)
+      alors inéligibilité ++ [Déjà_perçu contenu vrai]
+      sinon inéligibilité
+```
+
+
+## Pièces justificatives lors du dépôt de la demande
+(accompagnées du "Formulaire Demande", en Annexes, rempli, daté et signé)
+- L'Annexe F1 remplie portant la signature du (de la)
+responsable + le cachet de l'établissement en y précisant :
+- le numéro d'agrément à la sécurité sociale
+- la présence effective de l'enfant pendant le séjour
+- la durée de la présence de l'enfant
+- le prix journalier acquitté au titre de l'hébergement de
+l'enfant
+- Copie intégrale du livret de famille tenu à jour
+- Attestation de l’employeur du conjoint (services
+aides sociales ou RH) certifiant le non versement de toute
+aide comparable
+RIB du demandeur.
