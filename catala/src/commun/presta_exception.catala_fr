@@ -18,5 +18,6 @@ déclaration énumération Presta_Exception:
   -- Déjà_perçu contenu booléen
   -- Prescription_médicale_manquante contenu booléen
   -- Établissement_non_agréé contenu booléen
+  -- Demande_tardive contenu booléen
 
 ```

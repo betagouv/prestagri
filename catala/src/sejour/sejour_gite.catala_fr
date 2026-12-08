@@ -129,7 +129,8 @@ champ d'application CalculSéjourGite:
   Entier.min de durée_séjour, jours_restants
 ```
 - La prestation est attribuée qu’il y ait ou non lien de parenté entre l'enfant de l'agent et la personne avec laquelle il a effectué
-son séjour ;
+son séjour;
+
 - Lorsque les enfants sont atteints d'incapacité au moins égale à 50 %, la limite d'âge est portée à 20 ans.
 ```catala
 champ d'application CalculSéjourGite:

@@ -66,7 +66,7 @@ champ d'application CalculSejourLoisirSansHebergement:
       alors 7,10 €
     sinon si quotient_familial < 1251 €
       alors 6,65 €
-        sinon si quotient_familial < 1401 €
+    sinon si quotient_familial < 1401 €
       alors 6,45 €
     sinon 0 €
   définition taux_demi_jour égal à
@@ -80,7 +80,7 @@ champ d'application CalculSejourLoisirSansHebergement:
       alors 3,55 €
     sinon si quotient_familial < 1251 €
       alors 3,35 €
-        sinon si quotient_familial < 1401 €
+    sinon si quotient_familial < 1401 €
       alors 3,25 €
     sinon 0 €
   définition inéligibilité état base égal à []

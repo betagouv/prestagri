@@ -82,7 +82,6 @@ champ d'application CalculSéjourRepos:
 
 - L'agent peut être accompagné de plusieurs de ses enfants âgés de moins de 5 ans, dans ce cas, la prestation
 est accordée au titre de chacun des enfants ;
-
 ```catala
 champ d'application CalculSéjourRepos:
   ## 0 si aucun enfant de moins de 5 ans ou inéligible
@@ -90,7 +89,6 @@ champ d'application CalculSéjourRepos:
 ```
 
 - La durée de prise en charge ne peut dépasser 35 jours par an.
-
 ```catala
 champ d'application CalculSéjourRepos:
   définition durée_éligible égal à

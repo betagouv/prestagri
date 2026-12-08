@@ -1,0 +1,223 @@
+> Module Aide_logement
+> Usage de Presta_Exception
+
+# AIDE À L'ACCÈS AU LOGEMENT LOCATIF (AALL)
+
+```catala-metadata
+déclaration champ d'application CalculAideLogement:
+  entrée date_demande contenu date
+  entrée date_déménagement contenu date
+  entrée date_demande_précédente contenu optionnel de date
+  entrée montant_déboursé contenu argent
+  entrée montant_pris_en_charge_par_autre_organisme contenu argent
+  entrée jeune_ménage contenu booléen # kézako ?
+  entrée inclus_personne_en_situation_de_handicap contenu booléen
+  entrée nb_membres_du_foyer contenu entier
+  entrée dont_personnes_à_charge contenu entier
+  entrée revenu_fiscal_reference contenu argent
+  interne seuils contenu (argent, argent, argent, argent)
+  résultat inéligibilité contenu liste de Presta_Exception
+     état base
+     état déjà_perçu
+     état demande_tardive
+  résultat pourcentage contenu entier
+  résultat aide contenu argent
+    état sans_cumul
+    état base
+    état plafond
+```
+
+## Objet :
+Aide destinée à compenser une partie des frais engagés (dont éventuellement le double loyer) à l'occasion d'un changement définitif
+de résidence principale quel qu’en soit le motif (mutation ou rupture de vie commune par exemple), ou en cas de double résidence
+de célibataire géographique suite à une affectation dans un département différent de celui où réside la famille.
+
+## Montant de l'aide :
+Le montant de l'aide est plafonné à 950,00 € (neuf-cent-cinquante euros).
+Son montant est calculé sur la base d’un taux de prise en charge des dépenses restant à la charge de l’agent (déduction faite
+des aides de la CAF liées à ce changement de résidence, prise en charge du changement de résidence par l'employeur...)
+dans la limite de 950 €.
+
+## Conditions d'attribution :
+Le bénéfice de cette aide est soumis à conditions de ressources.
+Le taux de prise en charge pour le calcul est fixé à 100%, 75%, 50% ou 25% des dépenses en fonction du revenu fiscal de
+référence et de la composition de la famille du demandeur (cf. barème à la fin de cette Fiche F15).
+Les ressources à prendre en compte sont celles du dernier avis d'imposition disponible. Si celles-ci ou si la composition de la
+famille du demandeur a changé au moment de la demande, les nouvelles ressources pourront être prises en compte au
+regard des justificatifs fournis.
+
+## Bénéficiaires (outre ceux énumérés aux dispositions générales) :
+Agents du ministère chargé de l'agriculture sont bénéficiaires de l’aide sous réserve :
+- d'être en activité,
+- d’être rémunérés sur le budget de l'État,
+- pour les agents contractuels (de droit public, visés par le Décret n° 86-83 du 17 janvier 1986, relatif aux dispositions générales
+applicables aux agents contractuels de l’État) d'avoir un contrat d’au moins 6 mois ou une ancienneté supérieure à 6 mois
+(contrats consécutifs) et une activité au moins égale à 50% d’un temps plein.
+
+## Dispositions particulières :
+- L’octroi de l’aide est accordé dans la limite d’une demande tous les deux ans.
+```catala
+champ d'application CalculAideLogement:
+  définition inéligibilité état base égal à []
+  définition inéligibilité état déjà_perçu
+    égal à
+      si date_demande_précédente sous forme Présent contenu demande_précédente et demande_précédente + 2 an > date_demande
+      alors inéligibilité ++ [Déjà_perçu contenu vrai]
+      sinon inéligibilité
+```
+- L'attention des agents en stage / en formation est attirée sur le fait que, s'ils présentent dans ce cadre une demande,
+ils ne pourront pas en présenter une autre lors de leur affectation définitive
+(joindre attestation avec indication de la date début et de fin du stage ou de la formation).
+
+```catala
+#TODO : attention car demande tous les deux ans ? ou autre raison ?
+```
+
+- Le dépôt de la demande doit intervenir dans un délai de trois mois à compter du déménagement.
+```catala
+champ d'application CalculAideLogement:
+  définition inéligibilité état demande_tardive
+    égal à
+      si date_déménagement + 3 mois < date_demande
+      alors inéligibilité ++ [Demande_tardive contenu vrai]
+      sinon inéligibilité
+```
+
+- L’aide est acquise sur présentation de la totalité des pièces justificatives et ne peut excéder le montant de la dépense
+supportée par l'agent (dans la limite de 950 €).
+```catala
+champ d'application CalculAideLogement:
+  définition aide état plafond
+    égal à Argent.min de aide, 950€
+```
+
+- Elle est attribuée en un seul versement.
+
+- L’aide n’est pas cumulable avec la prime d’installation, avec l’aide à l’installation (A.I.P.), avec une aide financière versée pour
+le même objet par l’employeur du conjoint ou par la CAF.
+```catala
+champ d'application CalculAideLogement:
+  définition aide état sans_cumul
+    égal à Argent.max de (montant_déboursé - montant_pris_en_charge_par_autre_organisme), 0€
+```
+
+- La détermination du montant de l’aide s'effectue selon le barème détaillé à la fin de cette Fiche F15 et selon la méthode de
+calcul présentée en Annexe F15 (à remplir et à signer par l'agent).
+```catala
+champ d'application CalculAideLogement:
+  définition aide état base
+    sous condition (nombre de inéligibilité) > 0
+    conséquence égal à 0 €
+  définition aide état base
+    sous condition (nombre de inéligibilité) = 0
+    conséquence égal à aide * pourcentage/ 100
+```
+
+Le paiement de l'aide accordée à l'agent bénéficiaire s'effectue sur les crédits du titre II.
+
+Traitement des dossiers et versement de l'aide : Il est important de rappeler que le dossier constitué doit être adressé, par
+l'agent, au Service des Ressources Humaines ou au Secrétaire général de son lieu d'affectation qui fera suivre après avoir
+instruit le dossier.
+
+Concernant les établissements d'enseignement supérieur agricole, il est à noter que les demandes DOIVENT ÊTRE visées
+par le service des ressources humaines de ces établissements. Ce même service DOIT vérifier la recevabilité de chaque
+demande en effectuant au préalable TOUS LES CALCULS relatifs aux allocations à verser aux agents AVANT d'envoyer ces
+dossiers au BASS (à Paris) pour la mise en paiement (cette consigne est valable pour toutes les prestations d'action sociale).
+
+## Pièces à fournir pour l'obtention de la prestation AALL
+1) Formulaire Demande renseigné, daté et signé par l'agent (dont la page de l'état-civil et la situation administrative de l'agent) ;
+2) Annexe F15 renseignée, datée et signée par l'agent (détaillez sur papier libre le calcul du loyer et dépenses en double);
+3) Relevé d'identité bancaire (pour les RIB des comptes-joints, ajouter une copie du Livret de famille) ;
+4) Copie intégrale du dernier avis d’imposition ou de non-imposition disponible ;
+5) Copies des 2 avis d'imposition ou non-imposition en cas d'union libre ;
+6) Attestation* sur l'honneur de vie maritale ou de colocation (signée* par TOUS les (co)locataires signataires du nouveau bail) ;
+7) Copie des trois quittances de loyer effectivement acquittées durant le délai de préavis pour le logement libéré,
+8) Copie du bail (l'ancien) du logement libéré ;
+9) Copie du nouveau bail signé (y compris pour les célibataires géographiques) ;
+10) Copie de la demande de résiliation du bail (courrier de l'agent) ;
+11) Copie de la lettre d'accord de résiliation du bail adressée par le bailleur (réponse écrite du bailleur) ;
+12) Copie de l'attestation de stage / de formation, de la lettre de mission ou de l'arrêté de nomination pour
+les demandeurs célibataires géographiques ;
+13) Les factures (acquittées) relatives au déménagement (sont exclues les dépenses consacrées aux travaux ou à l'ameublement) ;
+14) Pour le demandeur : l'attestation de perception (avec le-s montant-s) ou de non-perception des différentes aides
+possibles (AIP, aides de la CAF, de son employeur : prime d'installation, prime de changement de résidence etc..) ;
+15) Attestation de l'employeur du conjoint si agent de la fonction publique de l'État spécifiant le non versement ou le montant
+des avantages servis pour une aide de même nature
+
+
+## BARÈME AALL 2026
+Taux de prise en charge des dépenses
+
+
+**Revenu fiscal de référence / soit environ moyenne nette mensuelle \***
+
+| Composition familiale | 100,00 % (maxi) | 75,00 % (mini) | 75,00 % (maxi) | 50,00 % (mini) | 50,00 % (maxi) | 25,00 % (mini) | 25,00 % (maxi) |
+|---|---|---|---|---|---|---|---|
+| 1 personne seule | 23 403 € | 23 404 € | 26 920 € | 26 921 € | 34 996 € | 34 997 € | 49 223 € |
+| *soit environ mensuel* | *2 167 €* | *2 167 €* | *2 493 €* | *2 493 €* | *3 240 €* | *3 241 €* | *4 558 €* |
+| 2 personnes ne comportant aucune pers. à charge à l'exclusion des jeunes ménages ou une pers. seule en situation de handicap | 31 254 € | 31 255 € | 40 233 € | 40 234 € | 52 303 € | 52 304 € | 73 567 € |
+| *soit environ mensuel* | *2 894 €* | *2 895 €* | *3 725 €* | *3 726 €* | *4 843 €* | *4 843 €* | *6 812 €* |
+| 3 personnes ou une pers. seule avec une pers. à charge ou jeune ménage sans personne à charge ou deux pers. dont au moins une est en situation de handicap | 37 584 € | 37 585 € | 52 740 € | 52 741 € | 68 562 € | 68 563 € | 96 438 € |
+| *soit environ mensuel* | *3 480 €* | *3 481 €* | *4 883 €* | *4 884 €* | *6 348 €* | *6 349 €* | *8 929 €* |
+| 4 personnes ou une pers. seule avec deux pers. à charge ou trois pers. dont au moins une est en situation de handicap | 45 374 € | 45 375 € | 62 968 € | 62 969 € | 81 858 € | 81 859 € | 115 141 € |
+| *soit environ mensuel* | *4 201 €* | *4 202 €* | *5 830 €* | *5 831 €* | *7 579 €* | *7 581 €* | *10 661 €* |
+| 5 personnes ou une pers. seule avec trois pers. à charge ou quatre pers. dont au moins une est en situation de handicap | 53 376 € | 53 377 € | 74 919 € | 74 920 € | 97 395 € | 97 396 € | 136 994 € |
+| *soit environ mensuel* | *4 942 €* | *4 943 €* | *6 937 €* | *6 938 €* | *9 018 €* | *9 019 €* | *12 685 €* |
+| 6 personnes ou une pers. seule avec quatre pers. à charge ou cinq pers. dont au moins une est en situation de handicap | 60 156 € | 60 157 € | 84 304 € | 84 305 € | 109 595 € | 109 596 € | 154 155 € |
+| *soit environ mensuel* | *5 570 €* | *5 571 €* | *7 806 €* | *7 807 €* | *10 148 €* | *10 149 €* | *14 274 €* |
+| **Par personne supplémentaire** | **6 710 €** | **6 711 €** | **9 394 €** | **9 395 €** | **12 212 €** | **12 213 €** | **17 174 €** |
+
+
+```catala
+
+champ d'application CalculAideLogement:
+  définition seuils égal à
+    si (nb_membres_du_foyer <= 1 et non inclus_personne_en_situation_de_handicap)
+      alors (23 403€, 26 920€, 34 996€, 49 223€)
+
+    sinon si (nb_membres_du_foyer = 2 et non inclus_personne_en_situation_de_handicap et (non jeune_ménage) et dont_personnes_à_charge < 1)
+      ou (nb_membres_du_foyer = 1 et inclus_personne_en_situation_de_handicap)
+      alors (31 254€, 40 233€, 52 303€, 73 567€)
+
+    sinon si (nb_membres_du_foyer = 3 et non inclus_personne_en_situation_de_handicap et dont_personnes_à_charge < 2)
+      ou (nb_membres_du_foyer = 2 et dont_personnes_à_charge = 1)
+      ou (nb_membres_du_foyer = 2 et inclus_personne_en_situation_de_handicap)
+      ou (jeune_ménage et dont_personnes_à_charge = 0)
+      alors (37 584€, 52 740€, 68 562€, 96 438€)
+
+    sinon si (nb_membres_du_foyer = 4 et non inclus_personne_en_situation_de_handicap et dont_personnes_à_charge < 3)
+      ou (nb_membres_du_foyer = 3 et dont_personnes_à_charge = 2)
+      ou (nb_membres_du_foyer = 3 et inclus_personne_en_situation_de_handicap)
+      alors (45 374€, 62 968€, 81 858€, 115 141€)
+
+    sinon si (nb_membres_du_foyer = 5 et non inclus_personne_en_situation_de_handicap et dont_personnes_à_charge < 4)
+      ou (nb_membres_du_foyer = 4 et dont_personnes_à_charge = 3)
+      ou (nb_membres_du_foyer = 4 et inclus_personne_en_situation_de_handicap)
+      alors (53 376€, 74 919€, 97 395€, 136 994€)
+
+    sinon si (nb_membres_du_foyer = 6)
+      ou (nb_membres_du_foyer = 5 et dont_personnes_à_charge = 4)
+      ou (nb_membres_du_foyer = 5 et inclus_personne_en_situation_de_handicap)
+      alors (60 156€, 84 304€, 109 595€, 154 155€)
+
+    sinon
+        soit supplémentaire égal à nb_membres_du_foyer - 6 dans
+         (60 156€ + supplémentaire * 6 710 €,
+          84 304€ + supplémentaire * 9 394 €,
+          109 595€ + supplémentaire * 12 212 €,
+          154 155€ + supplémentaire * 17 174 €)
+
+  définition pourcentage égal à
+    si revenu_fiscal_reference <= seuils.1 alors 100
+    sinon si revenu_fiscal_reference <= seuils.2 alors 75
+    sinon si revenu_fiscal_reference <= seuils.3 alors 50
+    sinon si revenu_fiscal_reference <= seuils.4 alors 25
+    sinon 0
+```
+
+* Le montant des ressources à prendre en compte pour apprécier la situation de chaque ménage est égal au revenu
+fiscal de référence de chaque personne composant le ménage ou la colocation, figurant sur le(s) dernier(s) avis
+d'imposition reçu(s) à la date du dépôt du dossier de demande d'AALL.
+L'estimation du revenu net mensuel correspondant au montant du RFR, corrigé de l'abattement forfaitaire de 10%. Il
+s’agit d’une moyenne estimée et non d’une valeur exacte à utiliser comme plafond de ressources. La donnée
+réglementaire demeure le revenu fiscal de référence inscrit sur l'avis d'imposition.
