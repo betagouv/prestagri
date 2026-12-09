@@ -13,6 +13,7 @@ def get_sejour_loisir_sans_hebergement(
     date_debut_sejour: date,
     duree_sejour: float,
     montant_debourse: Centimes,
+    montant_pris_en_charge_par_autre_organisme: Centimes,
     centre_agree: bool
 ) -> Response:
     quotient_familial_response = get_quotient_familial(menage)
@@ -21,6 +22,7 @@ def get_sejour_loisir_sans_hebergement(
         date_debut_sejour=date_debut_sejour,
         duree_sejour=duree_sejour,
         montant_debourse=montant_debourse,
+        montant_pris_en_charge_par_autre_organisme=montant_pris_en_charge_par_autre_organisme,
         quotient_familial=quotient_familial_response.value,
         centre_agree=centre_agree
     )

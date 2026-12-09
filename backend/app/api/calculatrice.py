@@ -146,6 +146,7 @@ def read_sejour_loisir_sans_hebergement(
     duree_sejour: float,
     montant_debourse: int,
     centre_agree: bool = True,
+    montant_pris_en_charge_par_autre_organisme: int = 0,
     foyer_fiscal_conjoint_revenu: int | None = None,
     foyer_fiscal_conjoint_membres: int | None = None,
     beneficiaire_porteur_handicap: bool = False,
@@ -166,6 +167,7 @@ def read_sejour_loisir_sans_hebergement(
             date_debut_sejour=date_debut_sejour,
             duree_sejour=duree_sejour,
             montant_debourse=Centimes.from_euros_int(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme),
             centre_agree=centre_agree
         )
         return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)

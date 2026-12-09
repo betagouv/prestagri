@@ -83,13 +83,14 @@ def get_catala_aide_handicap_moins_20ans(annee_demandee: int, date_naissance: da
         }
     )
 
-def get_catala_sejour_loisir_sans_hebergement(date_naissance: date, date_debut_sejour: date, duree_sejour: float, montant_debourse: Centimes, quotient_familial: Centimes, centre_agree: bool) -> Response[Centimes]:
+def get_catala_sejour_loisir_sans_hebergement(date_naissance: date, date_debut_sejour: date, duree_sejour: float, montant_debourse: Centimes, montant_pris_en_charge_par_autre_organisme: Centimes, quotient_familial: Centimes, centre_agree: bool) -> Response[Centimes]:
     result = calcul_sejour_loisir_sans_hebergement(
         CalculSejourLoisirSansHebergementIn(
             date_naissance_in=to_date_cat(date_naissance),
             date_debut_sejour_in=to_date_cat(date_debut_sejour),
             duree_sejour_in=to_decimal_cat(duree_sejour),
             montant_debourse_in=to_money_cat(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme_in=to_money_cat(montant_pris_en_charge_par_autre_organisme),
             quotient_familial_in=to_money_cat(quotient_familial),
             centre_agree_in=to_bool_cat(centre_agree)
         )

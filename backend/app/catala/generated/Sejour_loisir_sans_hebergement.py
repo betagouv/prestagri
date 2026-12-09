@@ -13,28 +13,29 @@ from . import Period_fr as period_fr
 from . import Money_fr as money_fr
 from . import Integer_fr as integer_fr
 from . import Decimal_fr as decimal_fr
-from . import Foyer_fiscal as foyer_fiscal
-from . import Menage as menage
-from . import Quotient_familial as quotient_familial
+from . import Presta_Exception as presta_exception
 
 class CalculSejourLoisirSansHebergement(CatalaStruct):
-    __slots__ = ('taux_jour', 'taux_demi_jour', 'aide')
+    __slots__ = ('ineligibilite', 'taux_jour', 'taux_demi_jour', 'aide')
+    ineligibilite: List[presta_exception.PrestaException]
     taux_jour: Money
     taux_demi_jour: Money
     aide: Money
     name = 'CalculSejourLoisirSansHebergement'
     fields = {
+        'ineligibilite': 'inéligibilité', # content List[presta_exception.PrestaException]
         'taux_jour': 'taux_jour', # content Money
         'taux_demi_jour': 'taux_demi_jour', # content Money
         'aide': 'aide', # content Money
     }
 
 class CalculSejourLoisirSansHebergementIn(CatalaStruct):
-    __slots__ = ('date_naissance_in', 'date_debut_sejour_in', 'duree_sejour_in', 'montant_debourse_in', 'quotient_familial_in', 'centre_agree_in')
+    __slots__ = ('date_naissance_in', 'date_debut_sejour_in', 'duree_sejour_in', 'montant_debourse_in', 'montant_pris_en_charge_par_autre_organisme_in', 'quotient_familial_in', 'centre_agree_in')
     date_naissance_in: Date
     date_debut_sejour_in: Date
     duree_sejour_in: Decimal
     montant_debourse_in: Money
+    montant_pris_en_charge_par_autre_organisme_in: Money
     quotient_familial_in: Money
     centre_agree_in: Bool
     name = 'CalculSejourLoisirSansHebergement_in'
@@ -43,67 +44,133 @@ class CalculSejourLoisirSansHebergementIn(CatalaStruct):
         'date_debut_sejour_in': 'date_debut_sejour_in', # content Date
         'duree_sejour_in': 'durée_séjour_in', # content Decimal
         'montant_debourse_in': 'montant_déboursé_in', # content Money
+        'montant_pris_en_charge_par_autre_organisme_in': 'montant_pris_en_charge_par_autre_organisme_in', # content Money
         'quotient_familial_in': 'quotient_familial_in', # content Money
         'centre_agree_in': 'centre_agréé_in', # content Bool
     }
 
 
-loc = (Array([SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=20, start_column=12, end_line=20, end_column=16, law_headings=["SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
-              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=100, start_column=18, end_line=100, end_column=40, law_headings=["Conditions d'attribution :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
-              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=101, start_column=22, end_line=101, end_column=25, law_headings=["Conditions d'attribution :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
-              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=113, start_column=22, end_line=113, end_column=25, law_headings=["Conditions d'attribution :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
-              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=130, start_column=96, end_line=130, end_column=100, law_headings=["Modalités de versement :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"])]))
+loc = (Array([SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=16, start_column=12, end_line=16, end_column=25, law_headings=["SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=90, start_column=11, end_line=90, end_column=24, law_headings=["Montant au 1er janvier 2026 :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=90, start_column=78, end_line=90, end_column=91, law_headings=["Montant au 1er janvier 2026 :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=94, start_column=24, end_line=94, end_column=27, law_headings=["Montant au 1er janvier 2026 :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=99, start_column=5, end_line=101, end_column=56, law_headings=["Montant au 1er janvier 2026 :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=117, start_column=10, end_line=117, end_column=32, law_headings=["Conditions d'attribution :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=118, start_column=13, end_line=118, end_column=26, law_headings=["Conditions d'attribution :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=119, start_column=13, end_line=119, end_column=26, law_headings=["Conditions d'attribution :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=132, start_column=13, end_line=132, end_column=26, law_headings=["Conditions d'attribution :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=133, start_column=13, end_line=133, end_column=26, law_headings=["Conditions d'attribution :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=151, start_column=33, end_line=151, end_column=37, law_headings=["Modalités de versement :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=154, start_column=11, end_line=154, end_column=24, law_headings=["Modalités de versement :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"]),
+              SourcePosition(filename="src/sejour/sejour_loisir_sans_hebergement.catala_fr", start_line=154, start_column=75, end_line=154, end_column=88, law_headings=["Modalités de versement :", "SÉJOUR EN CENTRES DE LOISIRS SANS HÉBERGEMENT"])]))
 
 def calcul_sejour_loisir_sans_hebergement(calcul_sejour_loisir_sans_hebergement_in:CalculSejourLoisirSansHebergementIn) -> CalculSejourLoisirSansHebergement:
     date_naissance = (calcul_sejour_loisir_sans_hebergement_in.date_naissance_in)
     date_debut_sejour = (calcul_sejour_loisir_sans_hebergement_in.date_debut_sejour_in)
     duree_sejour = (calcul_sejour_loisir_sans_hebergement_in.duree_sejour_in)
     montant_debourse = (calcul_sejour_loisir_sans_hebergement_in.montant_debourse_in)
-    quotient_familial__1 = (calcul_sejour_loisir_sans_hebergement_in.quotient_familial_in)
+    montant_pris_en_charge_par_autre_organisme = (calcul_sejour_loisir_sans_hebergement_in.montant_pris_en_charge_par_autre_organisme_in)
+    quotient_familial = (calcul_sejour_loisir_sans_hebergement_in.quotient_familial_in)
     centre_agree = (calcul_sejour_loisir_sans_hebergement_in.centre_agree_in)
-    if (quotient_familial__1 < Money('621.00')):
+    ineligibilite_base = (Option(CatalaTuple(Array([]), loc[0])))
+    if (quotient_familial > Money('1400.00')):
+        if ineligibilite_base.value is not None:
+            ineligibilite_famille_aisee__2 = (ineligibilite_base.value[0])
+        else:
+            raise NoValue(loc[1])
+        ineligibilite_famille_aisee__1 = ((ineligibilite_famille_aisee__2 + Array([presta_exception.PrestaException(presta_exception.PrestaException.Code.Quotient_Familial_ineligible,
+                                                                                   Bool(True))])))
+    else:
+        if ineligibilite_base.value is not None:
+            ineligibilite_famille_aisee__1 = (ineligibilite_base.value[0])
+        else:
+            raise NoValue(loc[2])
+    ineligibilite_famille_aisee = (Option(CatalaTuple(ineligibilite_famille_aisee__1, loc[0])))
+    if (date_naissance.__add__(Duration((18,0,0)), DateRounding.AbortOnRound, loc[5]) <= date_debut_sejour):
+        if ineligibilite_famille_aisee.value is not None:
+            ineligibilite_enfant_trop_age__2 = (ineligibilite_famille_aisee.value[0])
+        else:
+            raise NoValue(loc[6])
+        ineligibilite_enfant_trop_age__1 = ((ineligibilite_enfant_trop_age__2 + Array([presta_exception.PrestaException(presta_exception.PrestaException.Code.Enfant_trop_age,
+                                                                                       Bool(True))])))
+    else:
+        if ineligibilite_famille_aisee.value is not None:
+            ineligibilite_enfant_trop_age__1 = (ineligibilite_famille_aisee.value[0])
+        else:
+            raise NoValue(loc[7])
+    ineligibilite_enfant_trop_age = (Option(CatalaTuple(ineligibilite_enfant_trop_age__1, loc[0])))
+    if centre_agree.not_():
+        if ineligibilite_enfant_trop_age.value is not None:
+            ineligibilite_centre_non_agree__2 = (ineligibilite_enfant_trop_age.value[0])
+        else:
+            raise NoValue(loc[8])
+        ineligibilite_centre_non_agree__1 = ((ineligibilite_centre_non_agree__2 + Array([presta_exception.PrestaException(presta_exception.PrestaException.Code.Centre_non_agree,
+                                                                                         Bool(True))])))
+    else:
+        if ineligibilite_enfant_trop_age.value is not None:
+            ineligibilite_centre_non_agree__1 = (ineligibilite_enfant_trop_age.value[0])
+        else:
+            raise NoValue(loc[9])
+    ineligibilite_centre_non_agree = (Option(CatalaTuple(ineligibilite_centre_non_agree__1, loc[0])))
+    if (montant_pris_en_charge_par_autre_organisme >= montant_debourse):
+        if ineligibilite_centre_non_agree.value is not None:
+            ineligibilite_autre_organisme__1 = (ineligibilite_centre_non_agree.value[0])
+        else:
+            raise NoValue(loc[11])
+        ineligibilite_autre_organisme = ((ineligibilite_autre_organisme__1 + Array([presta_exception.PrestaException(presta_exception.PrestaException.Code.Autre_organisme_financeur,
+                                                                                    Bool(True))])))
+    else:
+        if ineligibilite_centre_non_agree.value is not None:
+            ineligibilite_autre_organisme = (ineligibilite_centre_non_agree.value[0])
+        else:
+            raise NoValue(loc[12])
+    if (quotient_familial < Money('621.00')):
         taux_jour = (Money('8.65'))
-    elif (quotient_familial__1 < Money('781.00')):
+    elif (quotient_familial < Money('781.00')):
         taux_jour = (Money('8.05'))
-    elif (quotient_familial__1 < Money('931.00')):
+    elif (quotient_familial < Money('931.00')):
         taux_jour = (Money('7.70'))
-    elif (quotient_familial__1 < Money('1091.00')):
+    elif (quotient_familial < Money('1091.00')):
         taux_jour = (Money('7.10'))
-    elif (quotient_familial__1 < Money('1251.00')):
+    elif (quotient_familial < Money('1251.00')):
         taux_jour = (Money('6.65'))
-    elif (quotient_familial__1 < Money('1401.00')):
+    elif (quotient_familial < Money('1401.00')):
         taux_jour = (Money('6.45'))
     else:
         taux_jour = (Money('0.00'))
-    if (quotient_familial__1 < Money('621.00')):
+    if (quotient_familial < Money('621.00')):
         taux_demi_jour = (Money('4.35'))
-    elif (quotient_familial__1 < Money('781.00')):
+    elif (quotient_familial < Money('781.00')):
         taux_demi_jour = (Money('4.05'))
-    elif (quotient_familial__1 < Money('931.00')):
+    elif (quotient_familial < Money('931.00')):
         taux_demi_jour = (Money('3.85'))
-    elif (quotient_familial__1 < Money('1091.00')):
+    elif (quotient_familial < Money('1091.00')):
         taux_demi_jour = (Money('3.55'))
-    elif (quotient_familial__1 < Money('1251.00')):
+    elif (quotient_familial < Money('1251.00')):
         taux_demi_jour = (Money('3.35'))
-    elif (quotient_familial__1 < Money('1401.00')):
+    elif (quotient_familial < Money('1401.00')):
         taux_demi_jour = (Money('3.25'))
     else:
         taux_demi_jour = (Money('0.00'))
-    duree_jour = (decimal_fr.troncature(duree_sejour))
-    if ((duree_sejour - duree_jour) > Decimal('0')):
-        nb_demi_journee = (Decimal('1'))
+    if (ineligibilite_autre_organisme.length() > Integer(0)):
+        aide_defaut__1 = (Option(CatalaTuple(Money('0.00'), loc[3])))
     else:
-        nb_demi_journee = (Decimal('0'))
-    aide_defaut = (Option(CatalaTuple(((taux_jour * duree_jour) + (taux_demi_jour * nb_demi_journee)), loc[0])))
-    if centre_agree.not_():
-        aide_minore = (CatalaTuple(Money('0.00'), loc[3])[0])
-    elif (date_naissance.__add__(Duration((18,0,0)), DateRounding.AbortOnRound, loc[1]) < date_debut_sejour):
-        aide_minore = (CatalaTuple(Money('0.00'), loc[2])[0])
-    else:
-        if aide_defaut.value is not None:
-            arg__1 = (aide_defaut.value[0])
+        aide_defaut__1 = (Option(None))
+    if (ineligibilite_autre_organisme.length() == Integer(0)):
+        duree_jour = (decimal_fr.troncature(duree_sejour))
+        if ((duree_sejour - duree_jour) > Decimal('0')):
+            nb_demi_journee = (Decimal('1'))
         else:
-            raise NoValue(loc[4])
-        arg = (CatalaTuple(money_fr.min(montant_debourse, arg__1), loc[0]))
-        aide_minore = (arg[0])
-    return CalculSejourLoisirSansHebergement(taux_jour = taux_jour, taux_demi_jour = taux_demi_jour, aide = aide_minore)
+            nb_demi_journee = (Decimal('0'))
+        aide_defaut__2 = (Option(CatalaTuple(((taux_jour * duree_jour) + (taux_demi_jour * nb_demi_journee)), loc[4])))
+    else:
+        aide_defaut__2 = (Option(None))
+    aide_defaut = (handle_exceptions(Array([aide_defaut__1,
+                                            aide_defaut__2])))
+    reste_a_charge = (money_fr.max(Money('0.00'), (montant_debourse - montant_pris_en_charge_par_autre_organisme)))
+    if aide_defaut.value is not None:
+        aide_minore__1 = (aide_defaut.value[0])
+    else:
+        raise NoValue(loc[10])
+    aide_minore = (money_fr.min(reste_a_charge, aide_minore__1))
+    return CalculSejourLoisirSansHebergement(ineligibilite = ineligibilite_autre_organisme, taux_jour = taux_jour, taux_demi_jour = taux_demi_jour, aide = aide_minore)

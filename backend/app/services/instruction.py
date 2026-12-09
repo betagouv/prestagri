@@ -74,6 +74,7 @@ def compute_aide_hebergement_sans_sejour(prestation: Prestation) -> Response[Cen
         date_debut_sejour=data["date_debut_sejour"],
         duree_sejour=data["duree_sejour"],
         montant_debourse=data["montant_debourse"],
+        montant_pris_en_charge_par_autre_organisme=data.get("montant_pris_en_charge_par_autre_organisme", Centimes.from_euros_int(0)),
         centre_agree=data["centre_agree"]
     )
     return result
