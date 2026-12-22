@@ -9,6 +9,7 @@ from app.catala.generated.Sejour_educatif import CalculSejourEducatifIn, calcul_
 from app.catala.generated.Sejour_linguistique import CalculSejourLinguistiqueIn, calcul_sejour_linguistique
 from app.catala.generated.Sejour_specialise import CalculSejourSpecialiseIn, calcul_sejour_specialise
 from app.catala.generated.Sejour_gite import CalculSejourGiteIn, calcul_sejour_gite
+from app.catala.generated.Trousseau_neige import CalculTrousseauNeigeIn, calcul_trousseau_neige
 from app.catala.generated.catala_runtime import Option
 from app.model import Menage, FoyerFiscal, Trajet, Response, Centimes
 from app.catala.utils import to_menage_cat, to_personne_cat_list, to_money_cat, to_trajet_cat, cat_enum_to_string, to_date_cat, to_integer_cat, from_date_cat, from_versement_cat, to_decimal_cat, to_bool_cat
@@ -242,6 +243,28 @@ def get_catala_sejour_gite(date_naissance: date, date_debut_sejour: date, duree_
             "taux_jour": str(Centimes(valeur=result.taux_jour)),
             "duree_sejour": str(duree_sejour),
             "duree_deja_prise_en_charge": str(duree_deja_prise_en_charge),
+            "aide": str(value)
+        }
+    )
+
+def get_catala_trousseau_neige(date_naissance: date, date_debut_sejour: date, date_fin_sejour: date, montant_debourse: Centimes, montant_pris_en_charge_par_autre_organisme: Centimes, deja_percu_cette_annee_scolaire: bool, quotient_familial: Centimes, centre_agree: bool) -> Response[Centimes]:
+    result = calcul_trousseau_neige(
+        CalculTrousseauNeigeIn(
+            date_naissance_in=to_date_cat(date_naissance),
+            date_debut_sejour_in=to_date_cat(date_debut_sejour),
+            date_fin_sejour_in=to_date_cat(date_fin_sejour),
+            montant_debourse_in=to_money_cat(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme_in=to_money_cat(montant_pris_en_charge_par_autre_organisme),
+            deja_percu_cette_annee_scolaire_in=to_bool_cat(deja_percu_cette_annee_scolaire),
+            quotient_familial_in=to_money_cat(quotient_familial),
+            centre_agree_in=to_bool_cat(centre_agree)
+        )
+    )
+    value = Centimes(valeur=result.aide)
+    return Response(
+        value=value,
+        explanation={
+            "ineligibilite": str(list(map(cat_enum_to_string, result.ineligibilite))),
             "aide": str(value)
         }
     )

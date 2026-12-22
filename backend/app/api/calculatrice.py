@@ -15,6 +15,7 @@ from app.services.prestations.sejour_educatif import get_sejour_educatif
 from app.services.prestations.sejour_linguistique import get_sejour_linguistique
 from app.services.prestations.sejour_specialise import get_sejour_specialise
 from app.services.prestations.sejour_gite import get_sejour_gite
+from app.services.prestations.trousseau_neige import get_trousseau_neige
 
 router = APIRouter()
 
@@ -375,6 +376,48 @@ def read_sejour_gite(
             montant_debourse=Centimes.from_euros_int(montant_debourse),
             montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme),
             en_pension=en_pension
+        )
+        return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
+    except Exception as e:
+        sentry_sdk.capture_exception(e)
+        logger.exception(e)
+        return Response(value="Une erreur est survenue", explanation=properties.error_contact)
+
+
+@router.get("/trousseau_neige")
+def read_trousseau_neige(
+    foyer_fiscal_agent_revenu: int,
+    foyer_fiscal_agent_membres: int,
+    date_naissance: date,
+    date_debut_sejour: date,
+    date_fin_sejour: date,
+    montant_debourse: int,
+    deja_percu_cette_annee_scolaire: bool,
+    centre_agree: bool,
+    montant_pris_en_charge_par_autre_organisme: int = 0,
+    foyer_fiscal_conjoint_revenu: int | None = None,
+    foyer_fiscal_conjoint_membres: int | None = None,
+    beneficiaire_porteur_handicap: bool = False,
+    garde_alternee: bool = False,
+    parent_isole: bool = False,
+    outre_mer: bool = False
+) -> Response:
+    try:
+        menage = Menage.create_menage(
+            foyer_fiscal_agent_revenu, foyer_fiscal_agent_membres,
+            foyer_fiscal_conjoint_revenu, foyer_fiscal_conjoint_membres,
+            None, None,
+            beneficiaire_porteur_handicap, garde_alternee, parent_isole, outre_mer
+        )
+        response = get_trousseau_neige(
+            menage=menage,
+            date_naissance=date_naissance,
+            date_debut_sejour=date_debut_sejour,
+            date_fin_sejour=date_fin_sejour,
+            montant_debourse=Centimes.from_euros_int(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme),
+            deja_percu_cette_annee_scolaire=deja_percu_cette_annee_scolaire,
+            centre_agree=centre_agree
         )
         return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
     except Exception as e:

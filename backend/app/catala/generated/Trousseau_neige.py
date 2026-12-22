@@ -81,7 +81,7 @@ def calcul_trousseau_neige(calcul_trousseau_neige_in:CalculTrousseauNeigeIn) -> 
     date_debut_sejour = (calcul_trousseau_neige_in.date_debut_sejour_in)
     date_fin_sejour = (calcul_trousseau_neige_in.date_fin_sejour_in)
     ineligibilite_base = (Option(CatalaTuple(Array([]), loc[0])))
-    if (date_naissance.__add__(Duration((18,0,0)), dates.DateRounding.AbortOnRound, loc[5]) <= date_debut_sejour):
+    if (date_naissance.__add__(Duration((18,0,0)), DateRounding.AbortOnRound, loc[5]) <= date_debut_sejour):
         if ineligibilite_base.value is not None:
             ineligibilite_enfant_trop_age__2 = (ineligibilite_base.value[0])
         else:
@@ -94,7 +94,7 @@ def calcul_trousseau_neige(calcul_trousseau_neige_in:CalculTrousseauNeigeIn) -> 
         else:
             raise NoValue(loc[7])
     ineligibilite_enfant_trop_age = (Option(CatalaTuple(ineligibilite_enfant_trop_age__1, loc[0])))
-    if (date_naissance.__add__(Duration((4,0,0)), dates.DateRounding.AbortOnRound, loc[8]) >= date_debut_sejour):
+    if (date_naissance.__add__(Duration((4,0,0)), DateRounding.AbortOnRound, loc[8]) >= date_debut_sejour):
         if ineligibilite_enfant_trop_age.value is not None:
             ineligibilite_enfant_trop_jeune__2 = (ineligibilite_enfant_trop_age.value[0])
         else:
@@ -158,11 +158,11 @@ def calcul_trousseau_neige(calcul_trousseau_neige_in:CalculTrousseauNeigeIn) -> 
             ineligibilite_famille_aisee = (ineligibilite_centre_non_agree.value[0])
         else:
             raise NoValue(loc[4])
-    if (ineligibilite_famille_aisee.length() > Integer(0)):
+    if (len(ineligibilite_famille_aisee) > 0):
         aide_defaut__1 = (Option(CatalaTuple(Money('0.00'), loc[1])))
     else:
         aide_defaut__1 = (Option(None))
-    if (ineligibilite_famille_aisee.length() == Integer(0)):
+    if (len(ineligibilite_famille_aisee) == 0):
         if (quotient_familial < Money('621.00')):
             aide_defaut__3 = (Money('150.20'))
         elif (quotient_familial < Money('781.00')):
@@ -188,5 +188,5 @@ def calcul_trousseau_neige(calcul_trousseau_neige_in:CalculTrousseauNeigeIn) -> 
     else:
         raise NoValue(loc[15])
     aide_minore = (money_fr.min(reste_a_charge, aide_minore__1))
-    versement_pas_avant = (versement.Versement(montant = aide_minore, date_versement = date_fin_sejour.__add__(Duration((0,0,1)), dates.DateRounding.AbortOnRound, loc[18])))
+    versement_pas_avant = (versement.Versement(montant = aide_minore, date_versement = date_fin_sejour.__add__(Duration((0,0,1)), DateRounding.AbortOnRound, loc[18])))
     return CalculTrousseauNeige(ineligibilite = ineligibilite_famille_aisee, aide = aide_minore, versement_pas_avant = versement_pas_avant)
