@@ -14,6 +14,7 @@ from app.services.prestations.centre_vacances_avec_hebergement import get_centre
 from app.services.prestations.sejour_educatif import get_sejour_educatif
 from app.services.prestations.sejour_linguistique import get_sejour_linguistique
 from app.services.prestations.sejour_specialise import get_sejour_specialise
+from app.services.prestations.sejour_gite import get_sejour_gite
 
 router = APIRouter()
 
@@ -330,6 +331,50 @@ def read_sejour_specialise(
             duree_deja_prise_en_charge=duree_deja_prise_en_charge,
             montant_debourse=Centimes.from_euros_int(montant_debourse),
             montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme)
+        )
+        return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
+    except Exception as e:
+        sentry_sdk.capture_exception(e)
+        logger.exception(e)
+        return Response(value="Une erreur est survenue", explanation=properties.error_contact)
+
+
+@router.get("/sejour_gite")
+def read_sejour_gite(
+    foyer_fiscal_agent_revenu: int,
+    foyer_fiscal_agent_membres: int,
+    date_naissance: date,
+    date_debut_sejour: date,
+    duree_sejour: int,
+    incapacite_permanente_superieure_50: bool,
+    duree_deja_prise_en_charge: int,
+    montant_debourse: int,
+    en_pension: bool,
+    montant_pris_en_charge_par_autre_organisme: int = 0,
+    foyer_fiscal_conjoint_revenu: int | None = None,
+    foyer_fiscal_conjoint_membres: int | None = None,
+    beneficiaire_porteur_handicap: bool = False,
+    garde_alternee: bool = False,
+    parent_isole: bool = False,
+    outre_mer: bool = False
+) -> Response:
+    try:
+        menage = Menage.create_menage(
+            foyer_fiscal_agent_revenu, foyer_fiscal_agent_membres,
+            foyer_fiscal_conjoint_revenu, foyer_fiscal_conjoint_membres,
+            None, None,
+            beneficiaire_porteur_handicap, garde_alternee, parent_isole, outre_mer
+        )
+        response = get_sejour_gite(
+            menage=menage,
+            date_naissance=date_naissance,
+            date_debut_sejour=date_debut_sejour,
+            duree_sejour=duree_sejour,
+            incapacite_permanente_superieure_50=incapacite_permanente_superieure_50,
+            duree_deja_prise_en_charge=duree_deja_prise_en_charge,
+            montant_debourse=Centimes.from_euros_int(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme),
+            en_pension=en_pension
         )
         return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
     except Exception as e:

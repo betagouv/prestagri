@@ -130,7 +130,7 @@ def calcul_sejour_gite(calcul_sejour_gite_in:CalculSejourGiteIn) -> CalculSejour
             raise NoValue(loc[7])
     ineligibilite_famille_aisee = (Option(CatalaTuple(ineligibilite_famille_aisee__1, loc[2])))
     if incapacite_permanente_superieure_50:
-        if (date_naissance.__add__(Duration((20,0,0)), dates.DateRounding.AbortOnRound, loc[14]) <= date_debut_sejour):
+        if (date_naissance.__add__(Duration((20,0,0)), DateRounding.AbortOnRound, loc[14]) <= date_debut_sejour):
             if ineligibilite_famille_aisee.value is not None:
                 x__2 = (ineligibilite_famille_aisee.value[0])
             else:
@@ -145,7 +145,7 @@ def calcul_sejour_gite(calcul_sejour_gite_in:CalculSejourGiteIn) -> CalculSejour
         x = (CatalaTuple(x__1, loc[13]))
         ineligibilite_enfant_trop_age = (Option(x))
     else:
-        if (date_naissance.__add__(Duration((18,0,0)), dates.DateRounding.AbortOnRound, loc[10]) <= date_debut_sejour):
+        if (date_naissance.__add__(Duration((18,0,0)), DateRounding.AbortOnRound, loc[10]) <= date_debut_sejour):
             if ineligibilite_famille_aisee.value is not None:
                 ineligibilite_enfant_trop_age__2 = (ineligibilite_famille_aisee.value[0])
             else:
@@ -194,11 +194,11 @@ def calcul_sejour_gite(calcul_sejour_gite_in:CalculSejourGiteIn) -> CalculSejour
         taux_jour = (taux_jour__3.value[0])
     else:
         raise NoValue(loc[3])
-    if (ineligibilite_autre_organisme.length() > Integer(0)):
+    if (len(ineligibilite_autre_organisme) > 0):
         aide_defaut__1 = (Option(CatalaTuple(Money('0.00'), loc[8])))
     else:
         aide_defaut__1 = (Option(None))
-    if (ineligibilite_autre_organisme.length() == Integer(0)):
+    if (len(ineligibilite_autre_organisme) == 0):
         aide_defaut__2 = (Option(CatalaTuple((taux_jour * duree_eligible), loc[9])))
     else:
         aide_defaut__2 = (Option(None))
