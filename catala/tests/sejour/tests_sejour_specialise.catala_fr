@@ -288,7 +288,7 @@ champ d'application TestSejourSpecialisé_durée_limite_45:
   assertion (calcul.versement_pas_avant.montant = 0€)
 ```
 
-# Cas N°16 : prise en charge partielle avec durée limitée
+# Cas N°13 : prise en charge partielle avec durée limitée
 
 ```catala
 #[test]

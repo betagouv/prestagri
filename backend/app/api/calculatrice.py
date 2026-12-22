@@ -13,6 +13,7 @@ from app.services.prestations.sejour_loisir_sans_hebergement import get_sejour_l
 from app.services.prestations.centre_vacances_avec_hebergement import get_centre_vacances_avec_hebergement
 from app.services.prestations.sejour_educatif import get_sejour_educatif
 from app.services.prestations.sejour_linguistique import get_sejour_linguistique
+from app.services.prestations.sejour_specialise import get_sejour_specialise
 
 router = APIRouter()
 
@@ -304,6 +305,29 @@ def read_sejour_linguistique(
             duree_sejour=duree_sejour,
             duree_sejour_hors_vacances_scolaire=duree_sejour_hors_vacances_scolaire,
             nb_jours_deja_pris_en_charge_annee_civile=nb_jours_deja_pris_en_charge_annee_civile,
+            montant_debourse=Centimes.from_euros_int(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme)
+        )
+        return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
+    except Exception as e:
+        sentry_sdk.capture_exception(e)
+        logger.exception(e)
+        return Response(value="Une erreur est survenue", explanation=properties.error_contact)
+
+
+@router.get("/sejour_specialise")
+def read_sejour_specialise(
+    date_fin_sejour: date,
+    duree_sejour: int,
+    duree_deja_prise_en_charge: int,
+    montant_debourse: int,
+    montant_pris_en_charge_par_autre_organisme: int = 0
+) -> Response:
+    try:
+        response = get_sejour_specialise(
+            date_fin_sejour=date_fin_sejour,
+            duree_sejour=duree_sejour,
+            duree_deja_prise_en_charge=duree_deja_prise_en_charge,
             montant_debourse=Centimes.from_euros_int(montant_debourse),
             montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme)
         )

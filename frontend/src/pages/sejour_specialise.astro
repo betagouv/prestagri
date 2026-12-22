@@ -1,0 +1,191 @@
+---
+import DsfrLayout from "../layouts/dsfrLayout.astro"
+---
+
+<DsfrLayout>
+    <!-- Page Header -->
+    <div class="fr-container fr-mt-8v fr-mt-md-14v fr-mb-2v fr-mb-md-8v">
+        <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--center">
+            <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+                <h2>Calcul de l'aide pour séjour en centre de vacances spécialisé</h2>
+                <p class="fr-text--lead">
+                    Renseignez les informations fournies par l'agent dans son dossier pour calculer
+                    l'aide pour un séjour en centre de vacances spécialisé pour enfants handicapés.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="fr-container fr-container--fluid fr-mb-md-14v">
+        <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
+            <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+                <div class="fr-container fr-background-alt--grey fr-px-md-0 fr-py-10v fr-py-md-14v">
+                    <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
+                        <div class="fr-col-12 fr-col-md-10 fr-col-lg-9">
+                            <!-- Form -->
+                            <div class="fr-mb-6v">
+                                <form id="calculForm" action="" method="get" class="form-example">
+
+                                    <!-- Stay Information Section -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="sejour-legend">
+                                        <legend class="fr-fieldset__legend" id="sejour-legend">
+                                            <h3>Informations sur le séjour</h3>
+                                        </legend>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="date_fin_sejour">
+                                                    Date de fin du séjour *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="date"
+                                                    name="date_fin_sejour"
+                                                    id="date_fin_sejour"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="duree_sejour">
+                                                    Durée du séjour (en jours) *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="duree_sejour"
+                                                    id="duree_sejour"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="duree_deja_prise_en_charge">
+                                                    Durée déjà prise en charge (en jours) *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="duree_deja_prise_en_charge"
+                                                    id="duree_deja_prise_en_charge"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                                <p class="fr-hint-text">
+                                                    Au cours de l'année civile. combien de jour avez vous déjà fait prendre en charge par le MAASA (maximum 45 jours au total)
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="montant_debourse">
+                                                    Montant déboursé (en euros) *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="montant_debourse"
+                                                    id="montant_debourse"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="montant_pris_en_charge_par_autre_organisme">
+                                                    Montant pris en charge par un autre organisme (en euros)
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="montant_pris_en_charge_par_autre_organisme"
+                                                    id="montant_pris_en_charge_par_autre_organisme"
+                                                    value="0"
+                                                />
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <!-- Submit Button -->
+                                    <button class="fr-btn fr-mt-4v" type="submit">
+                                        Calculer l'aide séjour en centre spécialisé
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Result Display -->
+                            <div class="fr-callout fr-mt-6v" id="answer" style="display:none">
+                                <h3 class="fr-callout__title">Résultat du calcul</h3>
+                                <p id="value" class="fr-callout__text">...</p>
+                                <h4 class="fr-callout__text fr-mt-4v">Explication :</h4>
+                                <p id="explanation" class="fr-callout__text">...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</DsfrLayout>
+
+<!-- JavaScript for form submission -->
+<script>
+    const calculForm = document.getElementById("calculForm");
+
+    calculForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Build URL with all parameters
+        const params = new URLSearchParams();
+
+        // Stay parameters
+        params.append("date_fin_sejour", (document.getElementById('date_fin_sejour') as HTMLInputElement).value);
+        params.append("duree_sejour", (document.getElementById('duree_sejour') as HTMLInputElement).value);
+        params.append("duree_deja_prise_en_charge", (document.getElementById('duree_deja_prise_en_charge') as HTMLInputElement).value);
+        params.append("montant_debourse", (document.getElementById('montant_debourse') as HTMLInputElement).value);
+        params.append("montant_pris_en_charge_par_autre_organisme", (document.getElementById('montant_pris_en_charge_par_autre_organisme') as HTMLInputElement).value || "0");
+
+        const url = `http://localhost:8000/sejour_specialise?${params.toString()}`;
+
+        console.log("Fetching:", url);
+
+        // Fetch data from API
+        fetch(url)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Erreur lors du calcul. Veuillez vérifier les informations saisies.");
+                }
+                return response.json();
+            })
+            .then((data) => {
+                // Display results
+                const answerElement = document.getElementById("answer");
+                const valueElement = document.getElementById('value');
+                const explanationElement = document.getElementById('explanation');
+
+                if (answerElement && valueElement && explanationElement) {
+                    answerElement.style.display = "block";
+                    valueElement.textContent = `L'aide pour le séjour en centre spécialisé est de ${data.value}`;
+                    explanationElement.textContent = data.formatted_explanation;
+                }
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                alert("Une erreur est survenue. Veuillez vérifier les informations saisies et réessayer.");
+            });
+    });
+</script>

@@ -7,6 +7,7 @@ from app.catala.generated.Sejour_loisir_sans_hebergement import CalculSejourLois
 from app.catala.generated.Centre_de_vacances_avec_hebergement import CalculCentreDeVacancesAvecHebergementIn, calcul_centre_de_vacances_avec_hebergement
 from app.catala.generated.Sejour_educatif import CalculSejourEducatifIn, calcul_sejour_educatif
 from app.catala.generated.Sejour_linguistique import CalculSejourLinguistiqueIn, calcul_sejour_linguistique
+from app.catala.generated.Sejour_specialise import CalculSejourSpecialiseIn, calcul_sejour_specialise
 from app.catala.generated.catala_runtime import Option
 from app.model import Menage, FoyerFiscal, Trajet, Response, Centimes
 from app.catala.utils import to_menage_cat, to_personne_cat_list, to_money_cat, to_trajet_cat, cat_enum_to_string, to_date_cat, to_integer_cat, from_date_cat, from_versement_cat, to_decimal_cat, to_bool_cat
@@ -189,5 +190,30 @@ def get_catala_sejour_linguistique(date_naissance: date, date_debut_sejour: date
             "duree_sejour_hors_vacances_scolaire": str(duree_sejour_hors_vacances_scolaire),
             "nb_jours_deja_pris_en_charge_annee_civile": str(nb_jours_deja_pris_en_charge_annee_civile),
             "aide": str(value)
+        }
+    )
+
+def get_catala_sejour_specialise(date_fin_sejour: date, duree_sejour: int, duree_deja_prise_en_charge: int, montant_debourse: Centimes, montant_pris_en_charge_par_autre_organisme: Centimes) -> Response[Centimes]:
+    result = calcul_sejour_specialise(
+        CalculSejourSpecialiseIn(
+            date_fin_sejour_in=to_date_cat(date_fin_sejour),
+            duree_sejour_in=to_integer_cat(duree_sejour),
+            duree_deja_prise_en_charge_in=to_integer_cat(duree_deja_prise_en_charge),
+            montant_debourse_in=to_money_cat(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme_in=to_money_cat(montant_pris_en_charge_par_autre_organisme)
+        )
+    )
+    value = Centimes(valeur=result.aide)
+    return Response(
+        value=value,
+        explanation={
+            "ineligibilite": str(list(map(cat_enum_to_string, result.ineligibilite))),
+            "duree_eligible": str(result.duree_eligible),
+            "allocation_differentielle_possible": str(result.allocation_differentielle_possible),
+            "taux_jour": str(Centimes(valeur=result.taux_jour)),
+            "duree_sejour": str(duree_sejour),
+            "duree_deja_prise_en_charge": str(duree_deja_prise_en_charge),
+            "aide": str(value),
+            "versement_pas_avant": str(result.versement_pas_avant)
         }
     )

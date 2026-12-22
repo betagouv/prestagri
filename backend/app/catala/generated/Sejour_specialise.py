@@ -81,11 +81,11 @@ def calcul_sejour_specialise(calcul_sejour_specialise_in:CalculSejourSpecialiseI
     jours_restants = (integer_fr.max(Integer(0), (Integer(45) - duree_deja_prise_en_charge)))
     duree_eligible = (integer_fr.min(duree_sejour, jours_restants))
     taux_jour = (Money('23.96'))
-    if (ineligibilite_autre_organisme.length() > Integer(0)):
+    if (len(ineligibilite_autre_organisme) > 0):
         aide_defaut__1 = (Option(CatalaTuple(Money('0.00'), loc[1])))
     else:
         aide_defaut__1 = (Option(None))
-    if (ineligibilite_autre_organisme.length() == Integer(0)):
+    if (len(ineligibilite_autre_organisme) == 0):
         aide_defaut__2 = (Option(CatalaTuple((taux_jour * duree_eligible), loc[2])))
     else:
         aide_defaut__2 = (Option(None))
@@ -98,5 +98,5 @@ def calcul_sejour_specialise(calcul_sejour_specialise_in:CalculSejourSpecialiseI
         raise NoValue(loc[6])
     aide_minore = (money_fr.min(reste_a_charge, aide_minore__1))
     allocation_differentielle_possible = (((taux_jour * duree_sejour) == aide_minore).not_())
-    versement_pas_avant = (versement.Versement(montant = aide_minore, date_versement = date_fin_sejour.__add__(Duration((0,0,1)), dates.DateRounding.AbortOnRound, loc[5])))
+    versement_pas_avant = (versement.Versement(montant = aide_minore, date_versement = date_fin_sejour.__add__(Duration((0,0,1)), DateRounding.AbortOnRound, loc[5])))
     return CalculSejourSpecialise(ineligibilite = ineligibilite_autre_organisme, duree_eligible = duree_eligible, allocation_differentielle_possible = allocation_differentielle_possible, taux_jour = taux_jour, aide = aide_minore, versement_pas_avant = versement_pas_avant)
