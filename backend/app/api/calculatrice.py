@@ -16,6 +16,7 @@ from app.services.prestations.sejour_linguistique import get_sejour_linguistique
 from app.services.prestations.sejour_specialise import get_sejour_specialise
 from app.services.prestations.sejour_gite import get_sejour_gite
 from app.services.prestations.trousseau_neige import get_trousseau_neige
+from app.services.prestations.sejour_maison_repos import get_sejour_maison_repos
 
 router = APIRouter()
 
@@ -418,6 +419,37 @@ def read_trousseau_neige(
             montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme),
             deja_percu_cette_annee_scolaire=deja_percu_cette_annee_scolaire,
             centre_agree=centre_agree
+        )
+        return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
+    except Exception as e:
+        sentry_sdk.capture_exception(e)
+        logger.exception(e)
+        return Response(value="Une erreur est survenue", explanation=properties.error_contact)
+
+
+@router.get("/sejour_maison_repos")
+def read_sejour_maison_repos(
+    prescription_medicale: bool,
+    etablissement_agree: bool,
+    duree_sejour: int,
+    date_debut_sejour: date,
+    nb_jours_deja_pris_en_charge_annee_civile: int,
+    date_naissance_enfants: str = ""
+) -> Response:
+    try:
+        # Parse the comma-separated list of dates
+        if date_naissance_enfants:
+            date_list = [date.fromisoformat(d.strip()) for d in date_naissance_enfants.split(",") if d.strip()]
+        else:
+            date_list = []
+
+        response = get_sejour_maison_repos(
+            prescription_medicale=prescription_medicale,
+            etablissement_agree=etablissement_agree,
+            duree_sejour=duree_sejour,
+            date_debut_sejour=date_debut_sejour,
+            date_naissance_enfants=date_list,
+            nb_jours_deja_pris_en_charge_annee_civile=nb_jours_deja_pris_en_charge_annee_civile
         )
         return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
     except Exception as e:

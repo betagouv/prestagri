@@ -1,5 +1,5 @@
 from datetime import date
-from .generated.catala_runtime import Money as Money_cat, Integer as Integer_cat, CatalaEnum, Date as Date_cat, Decimal as Decimal_cat, Bool as Bool_cat
+from .generated.catala_runtime import Money as Money_cat, Integer as Integer_cat, CatalaEnum, Date as Date_cat, Decimal as Decimal_cat, Bool as Bool_cat, Array
 from .generated.Foyer_fiscal import FoyerFiscal as Foyer_fiscal_cat
 from .generated.Trajet import Trajet as Trajet_cat
 from .generated.Menage import Menage as Menage_cat
@@ -43,6 +43,9 @@ def cat_enum_to_string(enum: CatalaEnum) -> str :
 
 def to_date_cat(date_py: date) -> Date_cat:
     return Date_cat(date_py.year, date_py.month, date_py.day)
+
+def to_date_list_cat(date_list_py: list[date]) -> Array[Date_cat]:
+    return Array([to_date_cat(d) for d in date_list_py])
 
 def from_date_cat(date_cat: Date_cat) -> date:
     return date(year=date_cat.value.year, month=date_cat.value.month, day=date_cat.value.day)

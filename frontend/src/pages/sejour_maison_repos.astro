@@ -1,0 +1,306 @@
+---
+import DsfrLayout from "../layouts/dsfrLayout.astro"
+---
+
+<DsfrLayout>
+    <!-- Page Header -->
+    <div class="fr-container fr-mt-8v fr-mt-md-14v fr-mb-2v fr-mb-md-8v">
+        <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--center">
+            <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+                <h2>Calcul de l'allocation aux parents séjournant en maison de repos accompagnés de leur(s) enfant(s)</h2>
+                <p class="fr-text--lead">
+                    Renseignez les informations fournies par l'agent dans son dossier pour calculer
+                    l'allocation pour un séjour en maison de repos.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="fr-container fr-container--fluid fr-mb-md-14v">
+        <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
+            <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+                <div class="fr-container fr-background-alt--grey fr-px-md-0 fr-py-10v fr-py-md-14v">
+                    <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
+                        <div class="fr-col-12 fr-col-md-10 fr-col-lg-9">
+                            <!-- Form -->
+                            <div class="fr-mb-6v">
+                                <form id="calculForm" action="" method="get" class="form-example">
+
+                                    <!-- Stay Information Section -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="sejour-legend">
+                                        <legend class="fr-fieldset__legend" id="sejour-legend">
+                                            <h3>Informations sur le séjour</h3>
+                                        </legend>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-checkbox-group">
+                                                <input
+                                                    type="checkbox"
+                                                    name="prescription_medicale"
+                                                    id="prescription_medicale"
+                                                    checked
+                                                />
+                                                <label class="fr-label" for="prescription_medicale">
+                                                    Prescription médicale *
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-checkbox-group">
+                                                <input
+                                                    type="checkbox"
+                                                    name="etablissement_agree"
+                                                    id="etablissement_agree"
+                                                    checked
+                                                />
+                                                <label class="fr-label" for="etablissement_agree">
+                                                    Établissement agréé par la sécurité sociale *
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="duree_sejour">
+                                                    Durée du séjour (en jours) *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="duree_sejour"
+                                                    id="duree_sejour"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="date_debut_sejour">
+                                                    Date de début du séjour *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="date"
+                                                    name="date_debut_sejour"
+                                                    id="date_debut_sejour"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="nb_jours_deja_pris_en_charge_annee_civile">
+                                                    Nombre de jours déjà pris en charge cette année civile *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="nb_jours_deja_pris_en_charge_annee_civile"
+                                                    id="nb_jours_deja_pris_en_charge_annee_civile"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                                <p class="fr-hint-text">
+                                                    Maximum 35 jours par an
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <!-- Children Information Section -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="enfants-legend">
+                                        <legend class="fr-fieldset__legend" id="enfants-legend">
+                                            <h3>Informations sur les enfants</h3>
+                                        </legend>
+
+                                        <p class="fr-hint-text fr-mb-4v">
+                                            Veuillez indiquer uniquement les enfants âgés de moins de 5 ans au début du séjour
+                                        </p>
+
+                                        <div id="enfants-container">
+                                            <!-- First child is always visible -->
+                                            <div class="fr-fieldset__element fr-mb-4v enfant-field">
+                                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                                    <div class="fr-input-group" style="flex: 1;">
+                                                        <label class="fr-label" for="date_naissance_enfant_0">
+                                                            Date de naissance de l'enfant 1
+                                                        </label>
+                                                        <input
+                                                            class="fr-input"
+                                                            type="date"
+                                                            name="date_naissance_enfant_0"
+                                                            id="date_naissance_enfant_0"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element">
+                                            <button type="button" id="add-enfant" class="fr-btn fr-btn--secondary">
+                                                + Ajouter un enfant
+                                            </button>
+                                        </div>
+                                    </fieldset>
+
+                                    <!-- Submit Button -->
+                                    <button class="fr-btn fr-mt-4v" type="submit">
+                                        Calculer l'allocation maison de repos
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Result Display -->
+                            <div class="fr-callout fr-mt-6v" id="answer" style="display:none">
+                                <h3 class="fr-callout__title">Résultat du calcul</h3>
+                                <p id="value" class="fr-callout__text">...</p>
+                                <h4 class="fr-callout__text fr-mt-4v">Explication :</h4>
+                                <p id="explanation" class="fr-callout__text">...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</DsfrLayout>
+
+<!-- JavaScript for form submission -->
+<script>
+    const calculForm = document.getElementById("calculForm");
+    const enfantsContainer = document.getElementById("enfants-container");
+    const addEnfantButton = document.getElementById("add-enfant");
+
+    let enfantCount = 1;
+
+    // Add new child field
+    addEnfantButton?.addEventListener("click", () => {
+        enfantCount++;
+        const newField = document.createElement("div");
+        newField.className = "fr-fieldset__element fr-mb-4v enfant-field";
+        newField.innerHTML = `
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="fr-input-group" style="flex: 1;">
+                    <label class="fr-label" for="date_naissance_enfant_${enfantCount - 1}">
+                        Date de naissance de l'enfant ${enfantCount}
+                    </label>
+                    <input
+                        class="fr-input"
+                        type="date"
+                        name="date_naissance_enfant_${enfantCount - 1}"
+                        id="date_naissance_enfant_${enfantCount - 1}"
+                    />
+                </div>
+                <button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm remove-enfant" data-index="${enfantCount - 1}" style="flex-shrink: 0;">
+                    - Retirer
+                </button>
+            </div>
+        `;
+        enfantsContainer.appendChild(newField);
+
+        // Add event listener to remove button
+        const removeButton = newField.querySelector(".remove-enfant");
+        removeButton?.addEventListener("click", (e) => {
+            const fields = enfantsContainer.querySelectorAll(".enfant-field");
+            // Don't allow removing the last child
+            if (fields.length <= 1) {
+                alert("Vous devez avoir au moins un enfant.");
+                return;
+            }
+            const index = parseInt((e.target as HTMLButtonElement).dataset.index!);
+            const fieldToRemove = document.querySelector(`.enfant-field input[name="date_naissance_enfant_${index}"]`)?.closest(".enfant-field");
+            if (fieldToRemove) {
+                fieldToRemove.remove();
+                // Renumber the children
+                renumberChildren();
+            }
+        });
+    });
+
+    // Function to renumber children after removal
+    function renumberChildren() {
+        const fields = enfantsContainer.querySelectorAll(".enfant-field");
+        fields.forEach((field, index) => {
+            const input = field.querySelector("input");
+            const label = field.querySelector("label");
+            if (input && label) {
+                const newIndex = index;
+                input.name = `date_naissance_enfant_${newIndex}`;
+                input.id = `date_naissance_enfant_${newIndex}`;
+                label.htmlFor = `date_naissance_enfant_${newIndex}`;
+                label.textContent = `Date de naissance de l'enfant ${newIndex + 1}`;
+            }
+            // Update remove button index
+            const removeBtn = field.querySelector(".remove-enfant");
+            if (removeBtn) {
+                removeBtn.dataset.index = String(newIndex);
+            }
+        });
+        enfantCount = fields.length;
+    }
+
+    calculForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Build URL with all parameters
+        const params = new URLSearchParams();
+
+        // Stay parameters
+        params.append("prescription_medicale", String((document.getElementById('prescription_medicale') as HTMLInputElement).checked));
+        params.append("etablissement_agree", String((document.getElementById('etablissement_agree') as HTMLInputElement).checked));
+        params.append("duree_sejour", (document.getElementById('duree_sejour') as HTMLInputElement).value);
+        params.append("date_debut_sejour", (document.getElementById('date_debut_sejour') as HTMLInputElement).value);
+        params.append("nb_jours_deja_pris_en_charge_annee_civile", (document.getElementById('nb_jours_deja_pris_en_charge_annee_civile') as HTMLInputElement).value);
+
+        // Children parameters - collect all date inputs
+        const dateInputs = enfantsContainer.querySelectorAll("input[type='date']");
+        const dates: string[] = [];
+        dateInputs.forEach((input) => {
+            const value = (input as HTMLInputElement).value;
+            if (value) {
+                dates.push(value);
+            }
+        });
+
+        if (dates.length > 0) {
+            params.append("date_naissance_enfants", dates.join(","));
+        }
+
+        const url = `http://localhost:8000/sejour_maison_repos?${params.toString()}`;
+
+        console.log("Fetching:", url);
+
+        // Fetch data from API
+        fetch(url)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Erreur lors du calcul. Veuillez vérifier les informations saisies.");
+                }
+                return response.json();
+            })
+            .then((data) => {
+                // Display results
+                const answerElement = document.getElementById("answer");
+                const valueElement = document.getElementById('value');
+                const explanationElement = document.getElementById('explanation');
+
+                if (answerElement && valueElement && explanationElement) {
+                    answerElement.style.display = "block";
+                    valueElement.textContent = `L'allocation maison de repos est de ${data.value}`;
+                    explanationElement.textContent = data.formatted_explanation;
+                }
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                alert("Une erreur est survenue. Veuillez vérifier les informations saisies et réessayer.");
+            });
+    });
+</script>

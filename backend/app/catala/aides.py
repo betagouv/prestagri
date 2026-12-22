@@ -10,9 +10,10 @@ from app.catala.generated.Sejour_linguistique import CalculSejourLinguistiqueIn,
 from app.catala.generated.Sejour_specialise import CalculSejourSpecialiseIn, calcul_sejour_specialise
 from app.catala.generated.Sejour_gite import CalculSejourGiteIn, calcul_sejour_gite
 from app.catala.generated.Trousseau_neige import CalculTrousseauNeigeIn, calcul_trousseau_neige
+from app.catala.generated.Sejour_maison_repos import CalculSejourReposIn, calcul_sejour_repos
 from app.catala.generated.catala_runtime import Option
 from app.model import Menage, FoyerFiscal, Trajet, Response, Centimes
-from app.catala.utils import to_menage_cat, to_personne_cat_list, to_money_cat, to_trajet_cat, cat_enum_to_string, to_date_cat, to_integer_cat, from_date_cat, from_versement_cat, to_decimal_cat, to_bool_cat
+from app.catala.utils import to_menage_cat, to_personne_cat_list, to_money_cat, to_trajet_cat, cat_enum_to_string, to_date_cat, to_date_list_cat, to_integer_cat, from_date_cat, from_versement_cat, to_decimal_cat, to_bool_cat
 
 def get_catala_quotient_familial(menage : Menage) -> Response[Centimes]:
     menage_cat = to_menage_cat(menage)
@@ -265,6 +266,29 @@ def get_catala_trousseau_neige(date_naissance: date, date_debut_sejour: date, da
         value=value,
         explanation={
             "ineligibilite": str(list(map(cat_enum_to_string, result.ineligibilite))),
+            "aide": str(value)
+        }
+    )
+
+def get_catala_sejour_maison_repos(prescription_medicale: bool, etablissement_agree: bool, duree_sejour: int, date_debut_sejour: date, date_naissance_enfants: list[date], nb_jours_deja_pris_en_charge_annee_civile: int) -> Response[Centimes]:
+    result = calcul_sejour_repos(
+        CalculSejourReposIn(
+            prescription_medicale_in=to_bool_cat(prescription_medicale),
+            etablissement_agree_in=to_bool_cat(etablissement_agree),
+            duree_sejour_in=to_integer_cat(duree_sejour),
+            date_debut_sejour_in=to_date_cat(date_debut_sejour),
+            date_naissance_enfants_in=to_date_list_cat(date_naissance_enfants),
+            nb_jours_deja_pris_en_charge_annee_civile_in=to_integer_cat(nb_jours_deja_pris_en_charge_annee_civile)
+        )
+    )
+    value = Centimes(valeur=result.aide)
+    return Response(
+        value=value,
+        explanation={
+            "ineligibilite": str(list(map(cat_enum_to_string, result.ineligibilite))),
+            "duree_eligible": str(result.duree_eligible),
+            "enfants_eligibles": [from_date_cat(d) for d in result.enfants_eligibles],
+            "taux_jour": str(Centimes(valeur=result.taux_jour)),
             "aide": str(value)
         }
     )

@@ -111,15 +111,15 @@ def calcul_sejour_repos(calcul_sejour_repos_in:CalculSejourReposIn) -> CalculSej
     jours_restants = (integer_fr.max(Integer(0), (Integer(35) - nb_jours_deja_pris_en_charge_annee_civile)))
     duree_eligible = (integer_fr.min(duree_sejour, jours_restants))
     def _enfants_eligibles__1(date_naissance:Date):
-        return (date_naissance.__add__(Duration((5,0,0)), dates.DateRounding.AbortOnRound, loc[7]) >= date_debut_sejour)
+        return (date_naissance.__add__(Duration((5,0,0)), DateRounding.AbortOnRound, loc[7]) >= date_debut_sejour)
     enfants_eligibles__1 = Function(_enfants_eligibles__1)
     enfants_eligibles = (date_naissance_enfants.filter(enfants_eligibles__1))
     taux_jour = (Money('26.16'))
-    if (ineligibilite_deja_percu.length() > Integer(0)):
+    if (len(ineligibilite_deja_percu) > 0):
         aide_defaut__1 = (Option(CatalaTuple(Money('0.00'), loc[1])))
     else:
         aide_defaut__1 = (Option(None))
-    if (ineligibilite_deja_percu.length() == Integer(0)):
+    if (len(ineligibilite_deja_percu) == 0):
         aide_defaut__2 = (Option(CatalaTuple((taux_jour * duree_eligible), loc[2])))
     else:
         aide_defaut__2 = (Option(None))
@@ -129,5 +129,5 @@ def calcul_sejour_repos(calcul_sejour_repos_in:CalculSejourReposIn) -> CalculSej
         aide_plusieurs_enfants__1 = (aide_defaut.value[0])
     else:
         raise NoValue(loc[8])
-    aide_plusieurs_enfants = ((aide_plusieurs_enfants__1 * enfants_eligibles.length()))
+    aide_plusieurs_enfants = ((aide_plusieurs_enfants__1 * len(enfants_eligibles)))
     return CalculSejourRepos(ineligibilite = ineligibilite_deja_percu, duree_eligible = duree_eligible, enfants_eligibles = enfants_eligibles, taux_jour = taux_jour, aide = aide_plusieurs_enfants)
