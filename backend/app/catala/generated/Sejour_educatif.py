@@ -128,7 +128,7 @@ def calcul_sejour_educatif(calcul_sejour_educatif_in:CalculSejourEducatifIn) -> 
         ineligibilite_enfant_trop_age__2 = (date_debut_annee_scolaire.value[0])
     else:
         raise NoValue(loc[9])
-    if (date_naissance.__add__(Duration((18,0,0)), dates.DateRounding.AbortOnRound, loc[8]) <= ineligibilite_enfant_trop_age__2):
+    if (date_naissance.__add__(Duration((18,0,0)), DateRounding.AbortOnRound, loc[8]) <= ineligibilite_enfant_trop_age__2):
         if ineligibilite_famille_aisee.value is not None:
             ineligibilite_enfant_trop_age__3 = (ineligibilite_famille_aisee.value[0])
         else:
@@ -145,7 +145,7 @@ def calcul_sejour_educatif(calcul_sejour_educatif_in:CalculSejourEducatifIn) -> 
         ineligibilite_enfant_non_scolarise__2 = (date_debut_annee_scolaire.value[0])
     else:
         raise NoValue(loc[13])
-    if (enfant_scolarise.not_() and (date_naissance.__add__(Duration((16,0,0)), dates.DateRounding.AbortOnRound, loc[12]) <= ineligibilite_enfant_non_scolarise__2)):
+    if (enfant_scolarise.not_() and (date_naissance.__add__(Duration((16,0,0)), DateRounding.AbortOnRound, loc[12]) <= ineligibilite_enfant_non_scolarise__2)):
         if ineligibilite_enfant_trop_age.value is not None:
             ineligibilite_enfant_non_scolarise__3 = (ineligibilite_enfant_trop_age.value[0])
         else:

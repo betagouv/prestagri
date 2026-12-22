@@ -11,6 +11,7 @@ from app.services.aide_scolarite import get_aide_scolarite
 from app.services.prestations.handicap import get_aide_handicap_moins_20ans
 from app.services.prestations.sejour_loisir_sans_hebergement import get_sejour_loisir_sans_hebergement
 from app.services.prestations.centre_vacances_avec_hebergement import get_centre_vacances_avec_hebergement
+from app.services.prestations.sejour_educatif import get_sejour_educatif
 
 router = APIRouter()
 
@@ -212,6 +213,56 @@ def read_sejour_loisir_sans_hebergement(
             montant_debourse=Centimes.from_euros_int(montant_debourse),
             montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme),
             centre_agree=centre_agree
+        )
+        return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
+    except Exception as e:
+        sentry_sdk.capture_exception(e)
+        logger.exception(e)
+        return Response(value="Une erreur est survenue", explanation=properties.error_contact)
+
+
+@router.get("/sejour_educatif")
+def read_sejour_educatif(
+    foyer_fiscal_agent_revenu: int,
+    foyer_fiscal_agent_membres: int,
+    date_naissance: date,
+    date_debut_sejour: date,
+    duree_sejour: int,
+    au_moins_partiellement_en_periode_scolaire: bool = True,
+    voyages_deja_pris_en_charge_annee_civile: int = 0,
+    voyages_deja_pris_en_charge_annee_scolaire: int = 0,
+    nb_jours_deja_pris_en_charge_annee_civile: int = 0,
+    enfant_scolarise: bool = True,
+    montant_debourse: int = 0,
+    classe_agreee: bool = True,
+    montant_pris_en_charge_par_autre_organisme: int = 0,
+    foyer_fiscal_conjoint_revenu: int | None = None,
+    foyer_fiscal_conjoint_membres: int | None = None,
+    beneficiaire_porteur_handicap: bool = False,
+    garde_alternee: bool = False,
+    parent_isole: bool = False,
+    outre_mer: bool = False
+) -> Response:
+    try:
+        menage = Menage.create_menage(
+            foyer_fiscal_agent_revenu, foyer_fiscal_agent_membres,
+            foyer_fiscal_conjoint_revenu, foyer_fiscal_conjoint_membres,
+            None, None,
+            beneficiaire_porteur_handicap, garde_alternee, parent_isole, outre_mer
+        )
+        response = get_sejour_educatif(
+            menage=menage,
+            date_naissance=date_naissance,
+            date_debut_sejour=date_debut_sejour,
+            duree_sejour=duree_sejour,
+            au_moins_partiellement_en_periode_scolaire=au_moins_partiellement_en_periode_scolaire,
+            voyages_deja_pris_en_charge_annee_civile=voyages_deja_pris_en_charge_annee_civile,
+            voyages_deja_pris_en_charge_annee_scolaire=voyages_deja_pris_en_charge_annee_scolaire,
+            nb_jours_deja_pris_en_charge_annee_civile=nb_jours_deja_pris_en_charge_annee_civile,
+            enfant_scolarise=enfant_scolarise,
+            montant_debourse=Centimes.from_euros_int(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme),
+            classe_agreee=classe_agreee
         )
         return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
     except Exception as e:
