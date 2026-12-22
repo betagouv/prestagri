@@ -6,6 +6,7 @@ from app.catala.generated.Aide_scolarite import CalculQuotientFamilialAideScolar
 from app.catala.generated.Sejour_loisir_sans_hebergement import CalculSejourLoisirSansHebergementIn, calcul_sejour_loisir_sans_hebergement
 from app.catala.generated.Centre_de_vacances_avec_hebergement import CalculCentreDeVacancesAvecHebergementIn, calcul_centre_de_vacances_avec_hebergement
 from app.catala.generated.Sejour_educatif import CalculSejourEducatifIn, calcul_sejour_educatif
+from app.catala.generated.Sejour_linguistique import CalculSejourLinguistiqueIn, calcul_sejour_linguistique
 from app.catala.generated.catala_runtime import Option
 from app.model import Menage, FoyerFiscal, Trajet, Response, Centimes
 from app.catala.utils import to_menage_cat, to_personne_cat_list, to_money_cat, to_trajet_cat, cat_enum_to_string, to_date_cat, to_integer_cat, from_date_cat, from_versement_cat, to_decimal_cat, to_bool_cat
@@ -159,6 +160,33 @@ def get_catala_sejour_educatif(date_naissance: date, date_debut_sejour: date, du
             "duree_eligible": str(result.duree_eligible),
             "taux_jour": str(Centimes(valeur=result.taux_jour)),
             "duree_sejour": str(duree_sejour),
+            "nb_jours_deja_pris_en_charge_annee_civile": str(nb_jours_deja_pris_en_charge_annee_civile),
+            "aide": str(value)
+        }
+    )
+
+def get_catala_sejour_linguistique(date_naissance: date, date_debut_sejour: date, duree_sejour: int, duree_sejour_hors_vacances_scolaire: int, nb_jours_deja_pris_en_charge_annee_civile: int, montant_debourse: Centimes, montant_pris_en_charge_par_autre_organisme: Centimes, quotient_familial: Centimes) -> Response[Centimes]:
+    result = calcul_sejour_linguistique(
+        CalculSejourLinguistiqueIn(
+            date_naissance_in=to_date_cat(date_naissance),
+            date_debut_sejour_in=to_date_cat(date_debut_sejour),
+            duree_sejour_in=to_integer_cat(duree_sejour),
+            duree_sejour_hors_vacances_scolaire_in=to_integer_cat(duree_sejour_hors_vacances_scolaire),
+            nb_jours_deja_pris_en_charge_annee_civile_in=to_integer_cat(nb_jours_deja_pris_en_charge_annee_civile),
+            montant_debourse_in=to_money_cat(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme_in=to_money_cat(montant_pris_en_charge_par_autre_organisme),
+            quotient_familial_in=to_money_cat(quotient_familial)
+        )
+    )
+    value = Centimes(valeur=result.aide)
+    return Response(
+        value=value,
+        explanation={
+            "ineligibilite": str(list(map(cat_enum_to_string, result.ineligibilite))),
+            "duree_eligible": str(result.duree_eligible),
+            "taux_jour": str(Centimes(valeur=result.taux_jour)),
+            "duree_sejour": str(duree_sejour),
+            "duree_sejour_hors_vacances_scolaire": str(duree_sejour_hors_vacances_scolaire),
             "nb_jours_deja_pris_en_charge_annee_civile": str(nb_jours_deja_pris_en_charge_annee_civile),
             "aide": str(value)
         }

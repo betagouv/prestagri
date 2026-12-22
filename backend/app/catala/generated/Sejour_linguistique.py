@@ -89,7 +89,7 @@ def calcul_sejour_linguistique(calcul_sejour_linguistique_in:CalculSejourLinguis
         else:
             raise NoValue(loc[2])
     ineligibilite_famille_aisee = (Option(CatalaTuple(ineligibilite_famille_aisee__1, loc[0])))
-    if (date_naissance.__add__(Duration((18,0,0)), dates.DateRounding.AbortOnRound, loc[5]) <= date_debut_sejour):
+    if (date_naissance.__add__(Duration((18,0,0)), DateRounding.AbortOnRound, loc[5]) <= date_debut_sejour):
         if ineligibilite_famille_aisee.value is not None:
             ineligibilite_enfant_trop_age__2 = (ineligibilite_famille_aisee.value[0])
         else:
@@ -143,11 +143,11 @@ def calcul_sejour_linguistique(calcul_sejour_linguistique_in:CalculSejourLinguis
         taux_jour = (Money('8.15'))
     else:
         taux_jour = (Money('0.00'))
-    if (ineligibilite_autre_organisme.length() > Integer(0)):
+    if (len(ineligibilite_autre_organisme) > 0):
         aide_defaut__1 = (Option(CatalaTuple(Money('0.00'), loc[3])))
     else:
         aide_defaut__1 = (Option(None))
-    if (ineligibilite_autre_organisme.length() == Integer(0)):
+    if (len(ineligibilite_autre_organisme) == 0):
         aide_defaut__2 = (Option(CatalaTuple((taux_jour * duree_eligible), loc[4])))
     else:
         aide_defaut__2 = (Option(None))
