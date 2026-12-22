@@ -1,4 +1,4 @@
-> Usage de Sejour_specialisé
+> Usage de Sejour_specialise
 > Usage de Presta_Exception
 > Usage de Versement
 
@@ -7,11 +7,11 @@
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_classique:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_classique:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 0
@@ -31,11 +31,11 @@ champ d'application TestSejourSpecialisé_classique:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_prise_en_charge_partielle:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_prise_en_charge_partielle:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 0
@@ -55,11 +55,11 @@ champ d'application TestSejourSpecialisé_prise_en_charge_partielle:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_prise_en_charge_totale:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_prise_en_charge_totale:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 0
@@ -80,11 +80,11 @@ champ d'application TestSejourSpecialisé_prise_en_charge_totale:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_durée_limité_année:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_durée_limité_année:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 30
       -- durée_déjà_prise_en_charge: 20
@@ -103,11 +103,11 @@ champ d'application TestSejourSpecialisé_durée_limité_année:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_durée_max_45_jours:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_durée_max_45_jours:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 60
       -- durée_déjà_prise_en_charge: 0
@@ -126,11 +126,11 @@ champ d'application TestSejourSpecialisé_durée_max_45_jours:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_durée_éligible_nulle:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_durée_éligible_nulle:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 50
@@ -149,11 +149,11 @@ champ d'application TestSejourSpecialisé_durée_éligible_nulle:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_montant_inférieur:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_montant_inférieur:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 0
@@ -172,11 +172,11 @@ champ d'application TestSejourSpecialisé_montant_inférieur:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_allocation_différentielle:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_allocation_différentielle:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 40
@@ -196,11 +196,11 @@ champ d'application TestSejourSpecialisé_allocation_différentielle:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_pas_allocation_différentielle:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_pas_allocation_différentielle:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 0
@@ -220,11 +220,11 @@ champ d'application TestSejourSpecialisé_pas_allocation_différentielle:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_prise_en_charge_partielle_faible_montant:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_prise_en_charge_partielle_faible_montant:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 5
       -- durée_déjà_prise_en_charge: 0
@@ -244,11 +244,11 @@ champ d'application TestSejourSpecialisé_prise_en_charge_partielle_faible_monta
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_prise_en_charge_dépassant_montant:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_prise_en_charge_dépassant_montant:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 0
@@ -269,11 +269,11 @@ champ d'application TestSejourSpecialisé_prise_en_charge_dépassant_montant:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_durée_limite_45:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_durée_limite_45:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 10
       -- durée_déjà_prise_en_charge: 45
@@ -293,11 +293,11 @@ champ d'application TestSejourSpecialisé_durée_limite_45:
 ```catala
 #[test]
 déclaration champ d'application TestSejourSpecialisé_combinaison:
-  résultat calcul contenu Sejour_specialisé.CalculSéjourSpécialisé
+  résultat calcul contenu Sejour_specialise.CalculSéjourSpécialisé
 
 champ d'application TestSejourSpecialisé_combinaison:
   définition calcul égal à
-    résultat de Sejour_specialisé.CalculSéjourSpécialisé avec {
+    résultat de Sejour_specialise.CalculSéjourSpécialisé avec {
       -- date_fin_sejour : |2026-02-20|
       -- durée_séjour: 30
       -- durée_déjà_prise_en_charge: 20

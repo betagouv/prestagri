@@ -1,4 +1,4 @@
-> Usage de Séjour_maison_repos
+> Usage de Sejour_maison_repos
 > Usage de Presta_Exception
 
 # Cas N°1 : séjour en maison de repos éligible - un enfant
@@ -6,11 +6,11 @@
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_un_enfant:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_un_enfant:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -30,11 +30,11 @@ champ d'application TestSejourMaisonRepos_un_enfant:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_plusieurs_enfants:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_plusieurs_enfants:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -54,11 +54,11 @@ champ d'application TestSejourMaisonRepos_plusieurs_enfants:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_prescription_manquante:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_prescription_manquante:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: faux
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -77,11 +77,11 @@ champ d'application TestSejourMaisonRepos_prescription_manquante:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_etablissement_non_agree:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_etablissement_non_agree:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: faux
       -- durée_séjour: 10
@@ -98,11 +98,11 @@ champ d'application TestSejourMaisonRepos_etablissement_non_agree:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_enfant_trop_agé:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_enfant_trop_agé:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -120,11 +120,11 @@ champ d'application TestSejourMaisonRepos_enfant_trop_agé:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_enfant_5_ans:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_enfant_5_ans:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -143,11 +143,11 @@ champ d'application TestSejourMaisonRepos_enfant_5_ans:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_maximum_année_civile:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_maximum_année_civile:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -165,11 +165,11 @@ champ d'application TestSejourMaisonRepos_maximum_année_civile:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_durée_partielle:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_durée_partielle:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 20
@@ -187,11 +187,11 @@ champ d'application TestSejourMaisonRepos_durée_partielle:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_durée_supérieure_maximum:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_durée_supérieure_maximum:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 50
@@ -209,11 +209,11 @@ champ d'application TestSejourMaisonRepos_durée_supérieure_maximum:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_enfants_mix:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_enfants_mix:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -231,11 +231,11 @@ champ d'application TestSejourMaisonRepos_enfants_mix:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_aucun_enfant_éligible:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_aucun_enfant_éligible:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -253,11 +253,11 @@ champ d'application TestSejourMaisonRepos_aucun_enfant_éligible:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_plusieurs_inéligibilités:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_plusieurs_inéligibilités:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: faux
       -- établissement_agréé: faux
       -- durée_séjour: 10
@@ -274,11 +274,11 @@ champ d'application TestSejourMaisonRepos_plusieurs_inéligibilités:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_durée_zero:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_durée_zero:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 0
@@ -296,11 +296,11 @@ champ d'application TestSejourMaisonRepos_durée_zero:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_aucun_enfant:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_aucun_enfant:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
@@ -318,11 +318,11 @@ champ d'application TestSejourMaisonRepos_aucun_enfant:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_maximum_exact:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_maximum_exact:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 35
@@ -340,11 +340,11 @@ champ d'application TestSejourMaisonRepos_maximum_exact:
 ```catala
 #[test]
 déclaration champ d'application TestSejourMaisonRepos_enfant_né_au_début:
-  résultat calcul contenu Séjour_maison_repos.CalculSéjourRepos
+  résultat calcul contenu Sejour_maison_repos.CalculSéjourRepos
 
 champ d'application TestSejourMaisonRepos_enfant_né_au_début:
   définition calcul égal à
-    résultat de Séjour_maison_repos.CalculSéjourRepos avec {
+    résultat de Sejour_maison_repos.CalculSéjourRepos avec {
       -- prescription_médicale: vrai
       -- établissement_agréé: vrai
       -- durée_séjour: 10
