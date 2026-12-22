@@ -1,5 +1,5 @@
 from datetime import date
-from .generated.catala_runtime import Money as Money_cat, Integer, CatalaEnum, Date as Date_cat, Decimal as Decimal_cat, Bool as Bool_cat
+from .generated.catala_runtime import Money as Money_cat, Integer as Integer_cat, CatalaEnum, Date as Date_cat, Decimal as Decimal_cat, Bool as Bool_cat
 from .generated.Foyer_fiscal import FoyerFiscal as Foyer_fiscal_cat
 from .generated.Trajet import Trajet as Trajet_cat
 from .generated.Menage import Menage as Menage_cat
@@ -23,7 +23,7 @@ def to_personne_cat_list(personnes: list[FoyerFiscal]) -> list[Foyer_fiscal_cat]
 
 def to_personne_cat(personne: FoyerFiscal) -> Foyer_fiscal_cat:
     return Foyer_fiscal_cat(revenu_fiscal_reference=to_money_cat(personne.revenu),
-                            nombre_personnes=Integer(personne.personnes))
+                            nombre_personnes=Integer_cat(personne.personnes))
 
 def to_money_cat(cents: Centimes) -> Money_cat:
     return Money_cat(cents.valeur/100) ## the whole cents setup may seem overengineered now that we end up dividing again but for context the Money used to ask for cents
@@ -32,7 +32,7 @@ def from_money_cat(money: Money_cat) -> Centimes:
     return Centimes(valeur=int(money))
 
 def to_trajet_cat(trajet: Trajet) -> Trajet_cat:
-    return Trajet_cat(distance_km=Integer(trajet.distance_km),duree_minutes=Integer(trajet.duree_minutes))
+    return Trajet_cat(distance_km=Integer_cat(trajet.distance_km),duree_minutes=Integer_cat(trajet.duree_minutes))
 
 def to_float(_mpq: mpq):
     [a, b] = _mpq.as_integer_ratio()
@@ -55,6 +55,9 @@ def from_versement_cat(versement_cat: Versement_cat) -> Versement:
 
 def to_decimal_cat(value: float | int) -> Decimal_cat:
     return Decimal_cat(value)
+
+def to_integer_cat(value: int) -> Integer_cat:
+    return Integer_cat(value)
 
 def to_bool_cat(value: bool) -> Bool_cat:
     return Bool_cat(value)

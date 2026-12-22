@@ -3,7 +3,7 @@ from app.services.demarche_numerique import get_dn_dossier, create_dn_annotation
 from app.model import DNDossier, Annotation, Prestation, Centimes, Response, PrestationType
 from app.services.aide_scolarite import get_aide_scolarite
 from app.services.prestations.handicap import get_aide_handicap_moins_20ans
-from app.services.prestations.sejour import get_sejour_loisir_sans_hebergement
+from app.services.prestations.sejour_loisir_sans_hebergement import get_sejour_loisir_sans_hebergement
 
 
 def prefill_dossier_annotations(dossier_number: str) -> Any:

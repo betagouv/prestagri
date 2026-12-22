@@ -290,7 +290,7 @@ import DsfrLayout from "../layouts/dsfrLayout.astro"
         params.append("montant_debourse", (document.getElementById('montant_debourse') as HTMLInputElement).value);
         params.append("centre_agree", String((document.getElementById('centre_agree') as HTMLInputElement).checked));
 
-        const url = `https://api.prest-agri.beta.gouv.fr/sejour_loisir_sans_hebergement?${params.toString()}`;
+        const url = `http://localhost:8000/sejour_loisir_sans_hebergement?${params.toString()}`;
 
         console.log("Fetching:", url);
 

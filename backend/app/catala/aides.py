@@ -2,11 +2,12 @@ from datetime import date
 
 from app.catala.generated.Quotient_familial import CalculQuotientFamilialIn, calcul_quotient_familial
 from app.catala.generated.Handicap_moins_20_ans import CalculAideHandicapMoins20AnsIn, calcul_aide_handicap_moins20_ans
-from app.catala.generated.Aide_scolarite import CalculQuotientFamilialAideScolariteIn, calcul_quotient_familial_aide_scolarite, CalculPointsAideScolariteIn, calcul_points_aide_scolarite, calcul_aide_scolarite, CalculAideScolariteIn, Integer
+from app.catala.generated.Aide_scolarite import CalculQuotientFamilialAideScolariteIn, calcul_quotient_familial_aide_scolarite, CalculPointsAideScolariteIn, calcul_points_aide_scolarite, calcul_aide_scolarite, CalculAideScolariteIn, Integer as CatalaInteger
 from app.catala.generated.Sejour_loisir_sans_hebergement import CalculSejourLoisirSansHebergementIn, calcul_sejour_loisir_sans_hebergement
+from app.catala.generated.Centre_de_vacances_avec_hebergement import CalculCentreDeVacancesAvecHebergementIn, calcul_centre_de_vacances_avec_hebergement
 from app.catala.generated.catala_runtime import Option
 from app.model import Menage, FoyerFiscal, Trajet, Response, Centimes
-from app.catala.utils import to_menage_cat, to_personne_cat_list, to_money_cat, to_trajet_cat, cat_enum_to_string, to_date_cat, from_date_cat, from_versement_cat, to_decimal_cat, to_bool_cat
+from app.catala.utils import to_menage_cat, to_personne_cat_list, to_money_cat, to_trajet_cat, cat_enum_to_string, to_date_cat, to_integer_cat, from_date_cat, from_versement_cat, to_decimal_cat, to_bool_cat
 
 def get_catala_quotient_familial(menage : Menage) -> Response[Centimes]:
     menage_cat = to_menage_cat(menage)
@@ -67,11 +68,11 @@ def get_catala_quotient_familial_aide_scolarite(menage: Menage, etudiants_fiscal
 def get_catala_aide_handicap_moins_20ans(annee_demandee: int, date_naissance: date, date_fin_validite: date, pourcentage_incapacite_permanente: int, pourcentage_hors_internat: int) -> Response[Centimes]:
     result = calcul_aide_handicap_moins20_ans(
         CalculAideHandicapMoins20AnsIn(
-            annee_demandee_in= Integer(annee_demandee),
+            annee_demandee_in= to_integer_cat(annee_demandee),
             date_naissance_enfant_in= to_date_cat(date_naissance),
             date_fin_validite_AEEH_in= to_date_cat(date_fin_validite),
-            pourcentage_incapacite_permanente_in= Integer(pourcentage_incapacite_permanente),
-            pourcentage_temps_hors_internat_avec_prise_en_charge_in= Integer(pourcentage_hors_internat)
+            pourcentage_incapacite_permanente_in= to_integer_cat(pourcentage_incapacite_permanente),
+            pourcentage_temps_hors_internat_avec_prise_en_charge_in= to_integer_cat(pourcentage_hors_internat)
         )
     )
     value = Centimes(valeur=result.aide_handicap)
@@ -102,6 +103,32 @@ def get_catala_sejour_loisir_sans_hebergement(date_naissance: date, date_debut_s
             "taux_jour": str(Centimes(valeur=result.taux_jour)),
             "taux_demi_jour": str(Centimes(valeur=result.taux_demi_jour)),
             "duree_sejour" : str(duree_sejour),
+            "aide": str(value)
+        }
+    )
+
+def get_catala_centre_vacances_avec_hebergement(date_naissance: date, date_debut_sejour: date, duree_sejour: int, duree_deja_prise_en_charge: int, montant_debourse: Centimes, montant_pris_en_charge_par_autre_organisme: Centimes, quotient_familial: Centimes, centre_agree: bool) -> Response[Centimes]:
+    result = calcul_centre_de_vacances_avec_hebergement(
+        CalculCentreDeVacancesAvecHebergementIn(
+            date_naissance_in=to_date_cat(date_naissance),
+            date_debut_sejour_in=to_date_cat(date_debut_sejour),
+            duree_sejour_in=CatalaInteger(duree_sejour),
+            duree_deja_prise_en_charge_in=CatalaInteger(duree_deja_prise_en_charge),
+            montant_debourse_in=to_money_cat(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme_in=to_money_cat(montant_pris_en_charge_par_autre_organisme),
+            quotient_familial_in=to_money_cat(quotient_familial),
+            centre_agree_in=to_bool_cat(centre_agree)
+        )
+    )
+    value = Centimes(valeur=result.aide)
+    return Response(
+        value=value,
+        explanation={
+            "ineligibilite": str(list(map(cat_enum_to_string, result.ineligibilite))),
+            "duree_eligible": str(result.duree_eligible),
+            "taux_jour": str(Centimes(valeur=result.taux_jour)),
+            "duree_sejour": str(duree_sejour),
+            "duree_deja_prise_en_charge": str(duree_deja_prise_en_charge),
             "aide": str(value)
         }
     )
