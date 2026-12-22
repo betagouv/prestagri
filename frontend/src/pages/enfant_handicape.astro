@@ -3,7 +3,7 @@ import DsfrLayout from "../layouts/dsfrLayout.astro"
 ---
 
 <DsfrLayout>
-     <div class="fr-container fr-mt-8v fr-mt-md-14v fr-mb-2v fr-mb-md-8v">
+    <div class="fr-container fr-mt-8v fr-mt-md-14v fr-mb-2v fr-mb-md-8v">
         <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--center">
             <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
                 <h2>Calcul de l'aide pour enfant handicapé</h2>
@@ -14,12 +14,107 @@ import DsfrLayout from "../layouts/dsfrLayout.astro"
     <div class="fr-container fr-container--fluid fr-mb-md-14v">
         <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
             <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
-                <div class="fr-alert fr-alert--info">
-                    <h3 class="fr-alert__title">Calculatrice en cours de création</h3>
-                    <p>Ce calcul n'est pas encore disponible mais nous espérons pouvoir vous le proposer tres bientot !</p>
-                    <button title="Masquer le message" onclick="const alert = this.parentNode; alert.parentNode.removeChild(alert)" type="button" class="fr-btn--close fr-btn">Masquer le message</button>
+                <div class="fr-container fr-background-alt--grey fr-px-md-0 fr-py-10v fr-py-md-14v">
+                    <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
+                        <div class="fr-col-12 fr-col-md-10 fr-col-lg-9">
+                            <div class="fr-mb-6v">
+                                <form id="calculForm" action="" method="get" class="form-example">
+                                    <!-- Section 1: Année de demande -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="annee-section">
+                                        <legend class="fr-fieldset__legend" id="annee-section">
+                                            <h3>Année de demande</h3>
+                                        </legend>
+                                        <div class="fr-fieldset__element">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="annee_demandee">Année de la demande *</label>
+                                                <input class="fr-input" type="number" name="annee_demandee" id="annee_demandee" min="2000" max="2100" required />
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <!-- Section 2: Informations sur l'enfant -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="enfant-section">
+                                        <legend class="fr-fieldset__legend" id="enfant-section">
+                                            <h3>Informations sur l'enfant</h3>
+                                        </legend>
+                                        <div class="fr-fieldset__element">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="date_naissance_enfant">Date de naissance de l'enfant *</label>
+                                                <input class="fr-input" type="date" name="date_naissance_enfant" id="date_naissance_enfant" required />
+                                            </div>
+                                        </div>
+                                        <div class="fr-fieldset__element">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="date_fin_validite_aeeh">Date de fin de validité de l'AEEH *</label>
+                                                <input class="fr-input" type="date" name="date_fin_validite_aeeh" id="date_fin_validite_aeeh" required />
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <!-- Section 3: Handicap -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="handicap-section">
+                                        <legend class="fr-fieldset__legend" id="handicap-section">
+                                            <h3>Informations sur le handicap</h3>
+                                        </legend>
+                                        <div class="fr-fieldset__element">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="pourcentage_incapacite_permanente">Pourcentage d'incapacité permanente *</label>
+                                                <input class="fr-input" type="number" name="pourcentage_incapacite_permanente" id="pourcentage_incapacite_permanente" min="0" max="100" required />
+                                            </div>
+                                        </div>
+                                        <div class="fr-fieldset__element">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="pourcentage_temps_hors_internat">Pourcentage de temps hors internat avec prise en charge (%)</label>
+                                                <input class="fr-input" type="number" name="pourcentage_temps_hors_internat" id="pourcentage_temps_hors_internat" min="0" max="100" value="100" />
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <button class="fr-btn" type="submit">Calculer l'aide pour enfant handicapé</button>
+                                </form>
+                            </div>
+                            <div class="fr-callout" id="answer" style="display:none">
+                                <h3 class="fr-callout__title">Résultat du calcul</h3>
+                                <p id="value" class="fr-callout__text">...</p>
+                                <h4 class="fr-callout__text">Explication : </h4>
+                                <p id="explanation" class="fr-callout__text">...</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </DsfrLayout>
+
+<script>
+    let calculForm = document.getElementById("calculForm");
+    calculForm?.addEventListener("submit", (e) => {
+        let url = "http://localhost:8000/handicap_moins_20ans?" +
+            "annee_demandee=" + (document.getElementById('annee_demandee') as HTMLInputElement).value + "&" +
+            "date_naissance_enfant=" + (document.getElementById('date_naissance_enfant') as HTMLInputElement).value + "&" +
+            "date_fin_validite_aeeh=" + (document.getElementById('date_fin_validite_aeeh') as HTMLInputElement).value + "&" +
+            "pourcentage_incapacite_permanente=" + (document.getElementById('pourcentage_incapacite_permanente') as HTMLInputElement).value + "&" +
+            "pourcentage_temps_hors_internat_avec_prise_en_charge=" + (document.getElementById('pourcentage_temps_hors_internat') as HTMLInputElement).value;
+
+        console.log(url);
+        e.preventDefault();
+        fetch(url)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`On a un souci, contactez le support`);
+                }
+                return response.json()
+            })
+            .then((data) => {
+                document.getElementById("answer")!.style.display="block";
+                document.getElementById('value')!.textContent = "L'aide pour enfant handicapé est de " + data.value + "€"
+                document.getElementById('explanation')!.textContent = data.explanation
+            })
+            .catch((error) => {
+                document.getElementById("answer")!.style.display="block";
+                document.getElementById('value')!.textContent = "Erreur: " + error.message
+                document.getElementById('explanation')!.textContent = "Veuillez vérifier les informations saisies et réessayer."
+            });
+    });
+</script>

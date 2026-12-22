@@ -80,6 +80,8 @@ tasks:
       - sed -i 's/http:\/\/localhost:8000/https:\/\/api.prest-agri.beta.gouv.fr/g' frontend/src/pages/pre_instruction.astro
       - sed -i 's/http:\/\/localhost:8000/https:\/\/api.prest-agri.beta.gouv.fr/g' frontend/src/pages/sejour_loisir_sans_hebergement.astro
       - sed -i 's/http:\/\/localhost:8000/https:\/\/api.prest-agri.beta.gouv.fr/g' frontend/src/pages/centre_vacances_avec_hebergement.astro
+      - sed -i 's/http:\/\/localhost:8000/https:\/\/api.prest-agri.beta.gouv.fr/g' frontend/src/pages/prestations.astro
+      - sed -i 's/http:\/\/localhost:8000/https:\/\/api.prest-agri.beta.gouv.fr/g' frontend/src/pages/enfant_handicape.astro
   setup_local:
     desc: use localhost url when dev
     cmds:
@@ -88,3 +90,5 @@ tasks:
       - sed -i 's/https:\/\/api.prest-agri.beta.gouv.fr/http:\/\/localhost:8000/g' frontend/src/pages/pre_instruction.astro
       - sed -i 's/https:\/\/api.prest-agri.beta.gouv.fr/http:\/\/localhost:8000/g' frontend/src/pages/sejour_loisir_sans_hebergement.astro
       - sed -i 's/https:\/\/api.prest-agri.beta.gouv.fr/http:\/\/localhost:8000/g' frontend/src/pages/centre_vacances_avec_hebergement.astro
+      - sed -i 's/https:\/\/api.prest-agri.beta.gouv.fr/http:\/\/localhost:8000/g' frontend/src/pages/prestations.astro
+      - sed -i 's/https:\/\/api.prest-agri.beta.gouv.fr/http:\/\/localhost:8000/g' frontend/src/pages/enfant_handicape.astro
