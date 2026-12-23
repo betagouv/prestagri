@@ -28,13 +28,15 @@ def fill_annotations(dossier_id: str, prestations:List[Prestation], annotations:
         fill_dn_short_text(dossier_id, annotation.beneficiaire.id, prestation.enfant)
         fill_dn_simple_choice(dossier_id, annotation.type.id, prestation.type)
         fill_dn_short_text(dossier_id, annotation.associated_prestation_id.id, prestation.id)
+
         response = Response(value=Centimes(valeur=0), explanation={"quotient_familial" : "0"})
-        if prestation.type == PrestationType.AIDE_SCOLARITE.value:
-            response = compute_aide_scolarite(prestation)
-        if prestation.type == PrestationType.ENFANT_HANDICAP.value:
-            response = compute_aide_handicap_moins_20ans(prestation)
-        if prestation.type == PrestationType.SEJOUR_LOISIR_SANS_HEBERGEMENT.value:
-            response = compute_aide_hebergement_sans_sejour(prestation)
+        match prestation.type:
+            case PrestationType.AIDE_SCOLARITE.value:
+                response = compute_aide_scolarite(prestation)
+            case PrestationType.ENFANT_HANDICAP.value:
+                response = compute_aide_handicap_moins_20ans(prestation)
+            case PrestationType.SEJOUR_LOISIR_SANS_HEBERGEMENT.value:
+                response = compute_aide_hebergement_sans_sejour(prestation)
 
         fill_dn_short_text(dossier_id, annotation.simulation_QF.id, str(response.explanation["quotient_familial"]))
         fill_dn_short_text(dossier_id, annotation.simulation_montant.id, str(response.value))
@@ -79,16 +81,22 @@ def compute_aide_hebergement_sans_sejour(prestation: Prestation) -> Response[Cen
     )
     return result
 
-#TODO To improved - rushed before demo test
-def identify_associated_annotations(prestations:List[Prestation], annotations: List[Annotation]) -> dict[str, tuple[Prestation, Annotation]]:
-    associated_prestation = {}
-    unassociated_annotation = annotations
-    for p in prestations:
-        for a in unassociated_annotation:
-            if p.id == a.associated_prestation_id:
-                associated_prestation[p.id] = (p, a)
-                unassociated_annotation.remove(a)
-    for p in prestations:
-        if p.id not in associated_prestation.keys():
-            associated_prestation[p.id] = (p, unassociated_annotation.pop())
-    return associated_prestation
+def identify_associated_annotations(
+    prestations: List[Prestation],
+    annotations: List[Annotation]
+) -> dict[str, tuple[Prestation, Annotation]]:
+    annotation_map = {a.associated_prestation_id.value: a for a in annotations}
+    result = {}
+    # First pass: match prestations with annotations by ID
+    for prestation in prestations:
+        if prestation.id in annotation_map:
+            result[prestation.id] = (prestation, annotation_map[prestation.id])
+            del annotation_map[prestation.id]
+
+    # Second pass: assign remaining annotations to unmatched prestations
+    remaining_annotations = list(annotation_map.values())
+    for prestation in prestations:
+        if prestation.id not in result and remaining_annotations:
+            result[prestation.id] = (prestation, remaining_annotations.pop(0))
+
+    return result
