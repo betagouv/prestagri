@@ -337,7 +337,7 @@ import DsfrLayout from "../layouts/dsfrLayout.astro"
         params.append("montant_pris_en_charge_par_autre_organisme", (document.getElementById('montant_pris_en_charge_par_autre_organisme') as HTMLInputElement).value || "0");
         params.append("en_pension", String((document.getElementById('en_pension') as HTMLInputElement).checked));
 
-        const url = `http://localhost:8000/sejour_gite?${params.toString()}`;
+        const url = `https://api.prest-agri.beta.gouv.fr/sejour_gite?${params.toString()}`;
 
         console.log("Fetching:", url);
 

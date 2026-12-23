@@ -90,7 +90,7 @@ import DsfrLayout from "../layouts/dsfrLayout.astro"
 <script>
     let calculForm = document.getElementById("calculForm");
     calculForm?.addEventListener("submit", (e) => {
-        let url = "http://localhost:8000/handicap_moins_20ans?" +
+        let url = "https://api.prest-agri.beta.gouv.fr/handicap_moins_20ans?" +
             "annee_demandee=" + (document.getElementById('annee_demandee') as HTMLInputElement).value + "&" +
             "date_naissance_enfant=" + (document.getElementById('date_naissance_enfant') as HTMLInputElement).value + "&" +
             "date_fin_validite_aeeh=" + (document.getElementById('date_fin_validite_aeeh') as HTMLInputElement).value + "&" +

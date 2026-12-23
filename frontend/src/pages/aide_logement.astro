@@ -255,7 +255,7 @@ import DsfrLayout from "../layouts/dsfrLayout.astro"
         params.append("jeune_menage", ((document.getElementById('jeune_menage') as HTMLInputElement).checked).toString());
         params.append("inclus_personne_en_situation_de_handicap", ((document.getElementById('inclus_personne_en_situation_de_handicap') as HTMLInputElement).checked).toString());
 
-        const url = `http://localhost:8000/aide_logement?${params.toString()}`;
+        const url = `https://api.prest-agri.beta.gouv.fr/aide_logement?${params.toString()}`;
 
         console.log("Fetching:", url);
 
