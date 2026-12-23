@@ -1,12 +1,15 @@
-from typing import Any, List
-from app.services.demarche_numerique import get_dn_dossier, create_dn_annotations, fill_dn_short_text, fill_dn_simple_choice, fill_dn_long_text, fill_dn_decimal
+"""
+Main instruction service functions
+"""
+from typing import Any, List, Dict, Tuple
+
+from app.services.demarche_numerique import get_dn_dossier, create_dn_annotations, fill_dn_short_text, fill_dn_simple_choice, fill_dn_long_text
 from app.model import DNDossier, Annotation, Prestation, Centimes, Response, PrestationType
-from app.services.aide_scolarite import get_aide_scolarite
-from app.services.prestations.handicap import get_aide_handicap_moins_20ans
-from app.services.prestations.sejour_loisir_sans_hebergement import get_sejour_loisir_sans_hebergement
+from .prestations import compute_aide_scolarite, compute_aide_handicap_moins_20ans, compute_aide_hebergement_sans_sejour
 
 
 def prefill_dossier_annotations(dossier_number: str) -> Any:
+    """Prefill dossier annotations with calculated values"""
     dn_dossier = get_dn_dossier(dossier_number)
     created = create_annotations(dn_dossier.id, dn_dossier)
     annotations = created if created else dn_dossier.annotations
@@ -17,11 +20,15 @@ def prefill_dossier_annotations(dossier_number: str) -> Any:
         "dn": dn_dossier,
     }
 
+
 def create_annotations(dossier_id: str, dn_dossier: DNDossier) -> List[Annotation]:
+    """Create missing annotations for a dossier"""
     missing_annotations_number = len(dn_dossier.prestations) - len(dn_dossier.annotations)
     return create_dn_annotations(dossier_id, missing_annotations_number) if missing_annotations_number > 0 else []
 
-def fill_annotations(dossier_id: str, prestations:List[Prestation], annotations: List[Annotation]) -> Any:
+
+def fill_annotations(dossier_id: str, prestations: List[Prestation], annotations: List[Annotation]) -> Dict[str, Tuple[Prestation, Annotation]]:
+    """Fill annotations with calculated values"""
     associated_annotations = identify_associated_annotations(prestations, annotations)
     for prestation_id in associated_annotations.keys():
         (prestation, annotation) = associated_annotations[prestation_id]
@@ -29,7 +36,9 @@ def fill_annotations(dossier_id: str, prestations:List[Prestation], annotations:
         fill_dn_simple_choice(dossier_id, annotation.type.id, prestation.type)
         fill_dn_short_text(dossier_id, annotation.associated_prestation_id.id, prestation.id)
 
-        response = Response(value=Centimes(valeur=0), explanation={"quotient_familial" : "0"})
+        response = Response(value=Centimes(valeur=0), explanation={"quotient_familial": "0"})
+
+        # Use match-case (switch) to handle different prestation types
         match prestation.type:
             case PrestationType.AIDE_SCOLARITE.value:
                 response = compute_aide_scolarite(prestation)
@@ -45,48 +54,25 @@ def fill_annotations(dossier_id: str, prestations:List[Prestation], annotations:
     return associated_annotations
 
 
-def compute_aide_scolarite(prestation: Prestation) -> Response[Centimes]:
-    data = prestation.calcul_data
-    return get_aide_scolarite(
-        menage=data["menage"],
-        etudiant_fiscalement_independant=data["etudiant_fiscalement_independant"],
-        trajet_domicile_agent=data["trajet_domicile_agent"],
-        trajet_domicile_etudiant=data["trajet_domicile_etudiant"],
-        montant_materiel_specifique=data["montant_materiel_specifique"],
-        etudiant_post_bac=data["etudiant_post_bac"]
-    )
-
-def compute_aide_handicap_moins_20ans(prestation: Prestation) -> Response[Centimes]:
-    data = prestation.calcul_data
-    result = get_aide_handicap_moins_20ans (
-        annee_demandee=data["annee_demandee"],
-        date_naissance=data["date_naissance"],
-        date_fin_validite=data["date_fin_validite"],
-        pourcentage_incapacite_permanente=data["pourcentage_incapacite_permanente"],
-        pourcentage_hors_internat=100-data["pourcentage_en_internat"],
-    )
-    result.explanation["quotient_familial"] = 0
-    return result
-
-def compute_aide_hebergement_sans_sejour(prestation: Prestation) -> Response[Centimes]:
-    data = prestation.calcul_data
-    result = get_sejour_loisir_sans_hebergement(
-        menage=data["menage"],
-        date_naissance=data["date_naissance"],
-        date_debut_sejour=data["date_debut_sejour"],
-        duree_sejour=data["duree_sejour"],
-        montant_debourse=data["montant_debourse"],
-        montant_pris_en_charge_par_autre_organisme=data.get("montant_pris_en_charge_par_autre_organisme", Centimes.from_euros_int(0)),
-        centre_agree=data["centre_agree"]
-    )
-    return result
-
 def identify_associated_annotations(
     prestations: List[Prestation],
     annotations: List[Annotation]
-) -> dict[str, tuple[Prestation, Annotation]]:
+) -> Dict[str, Tuple[Prestation, Annotation]]:
+    """
+    Match prestations with their corresponding annotations based on associated_prestation_id.
+
+    Args:
+        prestations: List of prestations from the dossier
+        annotations: List of annotations from the dossier
+
+    Returns:
+        Dictionary mapping prestation IDs to (prestation, annotation) tuples
+    """
+    # Create a mapping of annotation_id to annotation for O(1) lookups
     annotation_map = {a.associated_prestation_id.value: a for a in annotations}
+
     result = {}
+
     # First pass: match prestations with annotations by ID
     for prestation in prestations:
         if prestation.id in annotation_map:
