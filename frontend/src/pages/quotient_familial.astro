@@ -1,92 +1,214 @@
 ---
 import DsfrLayout from "../layouts/dsfrLayout.astro"
 ---
+
 <DsfrLayout>
+    <!-- Page Header -->
     <div class="fr-container fr-mt-8v fr-mt-md-14v fr-mb-2v fr-mb-md-8v">
         <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--center">
             <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
                 <h2>Calcul du Quotient Familial</h2>
-                <p class="fr-text--lead">Renseignez les informations fournies par l'agent dans son dossier</p>
+                <p class="fr-text--lead">
+                    Renseignez les informations fournies par l'agent dans son dossier pour calculer
+                    le quotient familial.
+                </p>
             </div>
         </div>
     </div>
+
+    <!-- Main Content -->
     <div class="fr-container fr-container--fluid fr-mb-md-14v">
         <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
             <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
                 <div class="fr-container fr-background-alt--grey fr-px-md-0 fr-py-10v fr-py-md-14v">
                     <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
                         <div class="fr-col-12 fr-col-md-10 fr-col-lg-9">
+                            <!-- Form -->
                             <div class="fr-mb-6v">
                                 <form id="calculForm" action="" method="get" class="form-example">
-                                    <fieldset class="fr-fieldset" aria-labelledby="text-legend text-messages">
-                                        <div class="fr-fieldset__element">
+
+                                    <!-- Household Information Section -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="menage-legend">
+                                        <legend class="fr-fieldset__legend" id="menage-legend">
+                                            <h3>Informations sur le ménage</h3>
+                                        </legend>
+
+                                        <!-- Agent Information -->
+                                        <div class="fr-fieldset__element fr-mb-4v">
                                             <div class="fr-input-group">
-                                                <label class="fr-label" for="agent_revenu">Quels sont les revenus déclarés sur l'avis d'imposition de l'agent ? * </label>
-                                                <input class="fr-input" type="number" name="agent_revenu" id="agent_revenu" required />
+                                                <label class="fr-label" for="agent_revenu">
+                                                    Revenus déclarés sur l'avis d'imposition de l'agent *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    name="agent_revenu"
+                                                    id="agent_revenu"
+                                                    required
+                                                    aria-required="true"
+                                                />
                                             </div>
                                         </div>
-                                        <div class="fr-fieldset__element">
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
                                             <div class="fr-input-group">
-                                                <label class="fr-label" for="agent_personnes">Combien de personnes sont déclarées sur l'avis d'imposition de l'agent ? * </label>
-                                                <input class="fr-input" type="number" name="agent_personnes" id="agent_personnes" required />
+                                                <label class="fr-label" for="agent_personnes">
+                                                    Nombre de personnes sur l'avis d'imposition de l'agent *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    name="agent_personnes"
+                                                    id="agent_personnes"
+                                                    required
+                                                    aria-required="true"
+                                                />
                                             </div>
                                         </div>
-                                        <div class="fr-fieldset__element">
+
+                                        <!-- Optional Spouse Information -->
+                                        <div class="fr-fieldset__element fr-mb-4v">
                                             <div class="fr-input-group">
-                                                <label class="fr-label" for="conjoint_revenu">En cas d'avis d'imposition distinct, quels sont les revenus déclarés sur l'avis d'imposition du conjoint.e de l'agent ? </label>
-                                                <input class="fr-input" type="number" name="conjoint_revenu" id="conjoint_revenu"/>
+                                                <label class="fr-label" for="conjoint_revenu">
+                                                    Revenus du conjoint (avis d'imposition distinct)
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    name="conjoint_revenu"
+                                                    id="conjoint_revenu"
+                                                />
+                                                <p class="fr-hint-text">
+                                                    À renseigner uniquement en cas d'avis d'imposition distinct
+                                                </p>
                                             </div>
                                         </div>
-                                        <div class="fr-fieldset__element">
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
                                             <div class="fr-input-group">
-                                                <label class="fr-label" for="conjoint_personnes">En cas d'avis d'imposition distinct, combien de personnes sont déclarées sur l'avis d'imposition du conjoint.e de l'agent ? </label>
-                                                <input class="fr-input" type="number" name="conjoint_personnes" id="conjoint_personnes"/>
+                                                <label class="fr-label" for="conjoint_personnes">
+                                                    Nombre de personnes sur l'avis d'imposition du conjoint
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    name="conjoint_personnes"
+                                                    id="conjoint_personnes"
+                                                />
+                                                <p class="fr-hint-text">
+                                                    À renseigner uniquement en cas d'avis d'imposition distinct
+                                                </p>
                                             </div>
                                         </div>
-                                        <div class="fr-fieldset__element">
+
+                                        <!-- Optional Student Information -->
+                                        <div class="fr-fieldset__element fr-mb-4v">
                                             <div class="fr-input-group">
-                                                <label class="fr-label" for="etudiant_revenu">Si pertinent, quels sont les revenus déclarés sur l'avis d'imposition de l'étudiant ? </label>
-                                                <input class="fr-input" type="number" name="etudiant_revenu" id="etudiant_revenu"/>
+                                                <label class="fr-label" for="etudiant_revenu">
+                                                    Revenus de l'étudiant
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    name="etudiant_revenu"
+                                                    id="etudiant_revenu"
+                                                />
+                                                <p class="fr-hint-text">
+                                                    À renseigner uniquement pour l'aide à la scolarité et en cas d'avis d'imposition distinct
+                                                </p>
                                             </div>
                                         </div>
-                                        <div class="fr-fieldset__element">
+
+                                        <div class="fr-fieldset__element fr-mb-6v">
                                             <div class="fr-input-group">
-                                                <label class="fr-label" for="etudiant_personnes">Si pertinent, combien de personnes sont déclarées sur l'avis d'imposition de l'étudiant ? </label>
-                                                <input class="fr-input" type="number" name="etudiant_personnes" id="etudiant_personnes"/>
+                                                <label class="fr-label" for="etudiant_personnes">
+                                                    Nombre de personnes sur l'avis d'imposition de l'étudiant
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    name="etudiant_personnes"
+                                                    id="etudiant_personnes"
+                                                />
+                                                <p class="fr-hint-text">
+                                                    À renseigner uniquement pour l'aide à la scolarité et en cas d'avis d'imposition distinct
+                                                </p>
                                             </div>
                                         </div>
-                                        <div class="fr-fieldset__element">
-                                            <div class="fr-checkbox-group">
-                                                <input type="checkbox" name="beneficiaire_porteur_handicap" id="beneficiaire_porteur_handicap" />
-                                                <label class="fr-label" for="beneficiaire_porteur_handicap">L'agent ou l'enfant concerné par la demande est porteur de handicap</label>
+
+                                        <!-- Special Conditions Section -->
+                                        <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="conditions-legend">
+                                            <legend class="fr-fieldset__legend" id="conditions-legend">
+                                                <h3>Conditions spéciales</h3>
+                                            </legend>
+
+                                            <div class="fr-fieldset__element fr-mb-4v">
+                                                <div class="fr-checkbox-group">
+                                                    <input
+                                                        type="checkbox"
+                                                        name="beneficiaire_porteur_handicap"
+                                                        id="beneficiaire_porteur_handicap"
+                                                    />
+                                                    <label class="fr-label" for="beneficiaire_porteur_handicap">
+                                                        Agent ou enfant porteur de handicap
+                                                    </label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="fr-fieldset__element">
-                                            <div class="fr-checkbox-group">
-                                                <input type="checkbox" name="garde_alternee" id="garde_alternee" />
-                                                <label class="fr-label" for="garde_alternee">L'enfant concerné par la demande est en garde alternée </label>
+
+                                            <div class="fr-fieldset__element fr-mb-4v">
+                                                <div class="fr-checkbox-group">
+                                                    <input
+                                                        type="checkbox"
+                                                        name="garde_alternee"
+                                                        id="garde_alternee"
+                                                    />
+                                                    <label class="fr-label" for="garde_alternee">
+                                                        Enfant en garde alternée
+                                                    </label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="fr-fieldset__element">
-                                            <div class="fr-checkbox-group">
-                                                <input type="checkbox" name="parent_isole" id="parent_isole" />
-                                                <label class="fr-label" for="parent_isole">L'agent est un parent isolé</label>
+
+                                            <div class="fr-fieldset__element fr-mb-4v">
+                                                <div class="fr-checkbox-group">
+                                                    <input
+                                                        type="checkbox"
+                                                        name="parent_isole"
+                                                        id="parent_isole"
+                                                    />
+                                                    <label class="fr-label" for="parent_isole">
+                                                        Agent parent isolé
+                                                    </label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="fr-fieldset__element">
-                                            <div class="fr-checkbox-group">
-                                                <input type="checkbox" name="outre_mer" id="outre_mer" />
-                                                <label class="fr-label" for="outre_mer">L'agent vit dans un département d'outre-mer</label>
+
+                                            <div class="fr-fieldset__element fr-mb-4v">
+                                                <div class="fr-checkbox-group">
+                                                    <input
+                                                        type="checkbox"
+                                                        name="outre_mer"
+                                                        id="outre_mer"
+                                                    />
+                                                    <label class="fr-label" for="outre_mer">
+                                                        Agent vit en département d'outre-mer
+                                                    </label>
+                                                </div>
                                             </div>
-                                        </div>
+                                        </fieldset>
+
                                     </fieldset>
-                                    <button class="fr-btn" type="submit">Calculer le quotient familial</button>
+
+                                    <!-- Submit Button -->
+                                    <button class="fr-btn fr-mt-4v" type="submit">
+                                        Calculer le quotient familial
+                                    </button>
                                 </form>
                             </div>
-                            <div class="fr-callout" id="answer" style = "display:none">
+
+                            <!-- Result Display -->
+                            <div class="fr-callout fr-mt-6v" id="answer" style="display:none">
                                 <h3 class="fr-callout__title">Résultat du calcul</h3>
                                 <p id="value" class="fr-callout__text">...</p>
-                                <h4 class="fr-callout__text">Explication : </h4>
+                                <h4 class="fr-callout__text fr-mt-4v">Explication :</h4>
                                 <p id="explanation" class="fr-callout__text">...</p>
                             </div>
                         </div>
@@ -96,33 +218,40 @@ import DsfrLayout from "../layouts/dsfrLayout.astro"
         </div>
     </div>
 </DsfrLayout>
+
 <script>
     let calculForm = document.getElementById("calculForm");
     calculForm?.addEventListener("submit", (e) => {
-    let url = "http://localhost:8000/quotient_familial?" +
-        "menage_agent_revenu="+ (document.getElementById('agent_revenu') as HTMLInputElement).value +"&"+
-        "menage_agent_membres="+ (document.getElementById('agent_personnes') as HTMLInputElement).value +"&"+
-        "foyer_fiscal_conjoint_revenu="+ ((document.getElementById('conjoint_revenu') as HTMLInputElement).value || 0) +"&"+
-        "foyer_fiscal_conjoint_membres="+ ((document.getElementById('conjoint_personnes') as HTMLInputElement).value || 0) +"&"+
-        "foyer_fiscal_etudiant_revenu="+ ((document.getElementById('conjoint_revenu') as HTMLInputElement).value || 0) +"&"+
-        "foyer_fiscal_etudiant_membres="+ ((document.getElementById('conjoint_revenu') as HTMLInputElement).value || 0) +"&"+
-        "beneficiaire_porteur_handicap="+ (document.getElementById('beneficiaire_porteur_handicap') as HTMLInputElement).checked +"&"+
-        "garde_alternee="+ (document.getElementById('garde_alternee') as HTMLInputElement).checked +"&"+
-        "parent_isole="+ (document.getElementById('parent_isole') as HTMLInputElement).checked +"&"+
-        "outre_mer="+ (document.getElementById('outre_mer') as HTMLInputElement).checked
-    console.log(url)
-    e.preventDefault();
-    fetch(url)
-    .then((response) => {
-        if (!response.ok) {
-            throw new Error(`On a un souci, contactez le support`);
-        }
-        return response.json()
-    })
-    .then((data) => {
-        document.getElementById("answer")!.style.display="block";
-        document.getElementById('value')!.textContent = "Le quotient famillial est de " + data.value + "€"
-        document.getElementById('explanation')!.textContent = data.explanation
-    })
+        let url = "http://localhost:8000/quotient_familial?" +
+            "foyer_fiscal_agent_revenu=" + (document.getElementById('agent_revenu') as HTMLInputElement).value + "&" +
+            "foyer_fiscal_agent_membres=" + (document.getElementById('agent_personnes') as HTMLInputElement).value + "&" +
+            "foyer_fiscal_conjoint_revenu=" + ((document.getElementById('conjoint_revenu') as HTMLInputElement).value || 0) + "&" +
+            "foyer_fiscal_conjoint_membres=" + ((document.getElementById('conjoint_personnes') as HTMLInputElement).value || 0) + "&" +
+            "foyer_fiscal_etudiant_revenu=" + ((document.getElementById('etudiant_revenu') as HTMLInputElement).value || 0) + "&" +
+            "foyer_fiscal_etudiant_membres=" + ((document.getElementById('etudiant_personnes') as HTMLInputElement).value || 0) + "&" +
+            "beneficiaire_porteur_handicap=" + (document.getElementById('beneficiaire_porteur_handicap') as HTMLInputElement).checked + "&" +
+            "garde_alternee=" + (document.getElementById('garde_alternee') as HTMLInputElement).checked + "&" +
+            "parent_isole=" + (document.getElementById('parent_isole') as HTMLInputElement).checked + "&" +
+            "outre_mer=" + (document.getElementById('outre_mer') as HTMLInputElement).checked;
+
+        console.log(url);
+        e.preventDefault();
+        fetch(url)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`On a un souci, contactez le support`);
+                }
+                return response.json()
+            })
+            .then((data) => {
+                document.getElementById("answer")!.style.display="block";
+                document.getElementById('value')!.textContent = "Le quotient familial est de " + data.value + "€"
+                document.getElementById('explanation')!.textContent = data.explanation
+            })
+            .catch((error) => {
+                document.getElementById("answer")!.style.display="block";
+                document.getElementById('value')!.textContent = "Erreur: " + error.message
+                document.getElementById('explanation')!.textContent = "Veuillez vérifier les informations saisies et réessayer."
+            });
     });
 </script>
