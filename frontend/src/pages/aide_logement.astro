@@ -1,0 +1,287 @@
+---
+import DsfrLayout from "../layouts/dsfrLayout.astro"
+---
+
+<DsfrLayout>
+    <!-- Page Header -->
+    <div class="fr-container fr-mt-8v fr-mt-md-14v fr-mb-2v fr-mb-md-8v">
+        <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--center">
+            <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+                <h2>Calcul de l'aide au logement</h2>
+                <p class="fr-text--lead">
+                    Renseignez les informations fournies par l'agent dans son dossier pour calculer
+                    l'aide au logement.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="fr-container fr-container--fluid fr-mb-md-14v">
+        <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
+            <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+                <div class="fr-container fr-background-alt--grey fr-px-md-0 fr-py-10v fr-py-md-14v">
+                    <div class="fr-grid-row fr-grid-row-gutters fr-grid-row--center">
+                        <div class="fr-col-12 fr-col-md-10 fr-col-lg-9">
+                            <!-- Form -->
+                            <div class="fr-mb-6v">
+                                <form id="calculForm" action="" method="get" class="form-example">
+
+                                    <!-- Request Information Section -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="demande-legend">
+                                        <legend class="fr-fieldset__legend" id="demande-legend">
+                                            <h3>Informations sur la demande</h3>
+                                        </legend>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="date_demande">
+                                                    Date de la demande *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="date"
+                                                    name="date_demande"
+                                                    id="date_demande"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="date_demenagement">
+                                                    Date de déménagement *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="date"
+                                                    name="date_demenagement"
+                                                    id="date_demenagement"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="date_demande_precedente">
+                                                    Date de la demande précédente (si applicable)
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="date"
+                                                    name="date_demande_precedente"
+                                                    id="date_demande_precedente"
+                                                />
+                                                <p class="fr-hint-text">
+                                                    Laissez vide si c'est la première demande
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <!-- Financial Information Section -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="financier-legend">
+                                        <legend class="fr-fieldset__legend" id="financier-legend">
+                                            <h3>Informations financières</h3>
+                                        </legend>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="montant_debourse">
+                                                    Montant déboursé (en euros) *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="montant_debourse"
+                                                    id="montant_debourse"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="montant_pris_en_charge_par_autre_organisme">
+                                                    Montant pris en charge par un autre organisme (en euros)
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="montant_pris_en_charge_par_autre_organisme"
+                                                    id="montant_pris_en_charge_par_autre_organisme"
+                                                    value="0"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="revenu_fiscal_reference">
+                                                    Revenu fiscal de référence (en euros) *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="revenu_fiscal_reference"
+                                                    id="revenu_fiscal_reference"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <!-- Household Information Section -->
+                                    <fieldset class="fr-fieldset fr-mb-6v" aria-labelledby="foyer-legend">
+                                        <legend class="fr-fieldset__legend" id="foyer-legend">
+                                            <h3>Informations sur le foyer</h3>
+                                        </legend>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="nb_membres_du_foyer">
+                                                    Nombre de membres du foyer *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="1"
+                                                    name="nb_membres_du_foyer"
+                                                    id="nb_membres_du_foyer"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-input-group">
+                                                <label class="fr-label" for="dont_personnes_a_charge">
+                                                    Dont personnes à charge *
+                                                </label>
+                                                <input
+                                                    class="fr-input"
+                                                    type="number"
+                                                    min="0"
+                                                    name="dont_personnes_a_charge"
+                                                    id="dont_personnes_a_charge"
+                                                    required
+                                                    aria-required="true"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-checkbox-group">
+                                                <input type="checkbox" id="jeune_menage" name="jeune_menage" />
+                                                <label class="fr-label" for="jeune_menage">
+                                                    Jeune ménage
+                                                </label>
+                                                <p class="fr-hint-text">
+                                                    Cochez si le ménage est considéré comme jeune
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="fr-fieldset__element fr-mb-4v">
+                                            <div class="fr-checkbox-group">
+                                                <input type="checkbox" id="inclus_personne_en_situation_de_handicap" name="inclus_personne_en_situation_de_handicap" />
+                                                <label class="fr-label" for="inclus_personne_en_situation_de_handicap">
+                                                    Inclut une personne en situation de handicap
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <!-- Submit Button -->
+                                    <button class="fr-btn fr-mt-4v" type="submit">
+                                        Calculer l'aide au logement
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Result Display -->
+                            <div class="fr-callout fr-mt-6v" id="answer" style="display:none">
+                                <h3 class="fr-callout__title">Résultat du calcul</h3>
+                                <p id="value" class="fr-callout__text">...</p>
+                                <h4 class="fr-callout__text fr-mt-4v">Explication :</h4>
+                                <p id="explanation" class="fr-callout__text">...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</DsfrLayout>
+
+<!-- JavaScript for form submission -->
+<script>
+    const calculForm = document.getElementById("calculForm");
+
+    calculForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Build URL with all parameters
+        const params = new URLSearchParams();
+
+        // Request parameters
+        params.append("date_demande", (document.getElementById('date_demande') as HTMLInputElement).value);
+        params.append("date_demenagement", (document.getElementById('date_demenagement') as HTMLInputElement).value);
+
+        // Optional date
+        const dateDemandePrecedente = (document.getElementById('date_demande_precedente') as HTMLInputElement).value;
+        if (dateDemandePrecedente) {
+            params.append("date_demande_precedente", dateDemandePrecedente);
+        }
+
+        // Financial parameters
+        params.append("montant_debourse", (document.getElementById('montant_debourse') as HTMLInputElement).value);
+        params.append("montant_pris_en_charge_par_autre_organisme", (document.getElementById('montant_pris_en_charge_par_autre_organisme') as HTMLInputElement).value || "0");
+        params.append("revenu_fiscal_reference", (document.getElementById('revenu_fiscal_reference') as HTMLInputElement).value);
+
+        // Household parameters
+        params.append("nb_membres_du_foyer", (document.getElementById('nb_membres_du_foyer') as HTMLInputElement).value);
+        params.append("dont_personnes_a_charge", (document.getElementById('dont_personnes_a_charge') as HTMLInputElement).value);
+        params.append("jeune_menage", ((document.getElementById('jeune_menage') as HTMLInputElement).checked).toString());
+        params.append("inclus_personne_en_situation_de_handicap", ((document.getElementById('inclus_personne_en_situation_de_handicap') as HTMLInputElement).checked).toString());
+
+        const url = `http://localhost:8000/aide_logement?${params.toString()}`;
+
+        console.log("Fetching:", url);
+
+        // Fetch data from API
+        fetch(url)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Erreur lors du calcul. Veuillez vérifier les informations saisies.");
+                }
+                return response.json();
+            })
+            .then((data) => {
+                // Display results
+                const answerElement = document.getElementById("answer");
+                const valueElement = document.getElementById('value');
+                const explanationElement = document.getElementById('explanation');
+
+                if (answerElement && valueElement && explanationElement) {
+                    answerElement.style.display = "block";
+                    valueElement.textContent = `L'aide au logement est de ${data.value}`;
+                    explanationElement.textContent = data.formatted_explanation;
+                }
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                alert("Une erreur est survenue. Veuillez vérifier les informations saisies et réessayer.");
+            });
+    });
+</script>

@@ -101,7 +101,7 @@ def calcul_aide_logement(calcul_aide_logement_in:CalculAideLogementIn) -> Calcul
     seuils = (Option(CatalaTuple(seuils__1, loc[0])))
     ineligibilite_base = (Option(CatalaTuple(Array([]), loc[1])))
     if date_demande_precedente.value is not None:
-        ineligibilite_deja_percu__2 = ((date_demande_precedente.value.__add__(Duration((2,0,0)), dates.DateRounding.AbortOnRound, loc[3]) > date_demande))
+        ineligibilite_deja_percu__2 = ((date_demande_precedente.value.__add__(Duration((2,0,0)), DateRounding.AbortOnRound, loc[3]) > date_demande))
     else:
         ineligibilite_deja_percu__2 = (Bool(False))
     if ineligibilite_deja_percu__2:
@@ -117,7 +117,7 @@ def calcul_aide_logement(calcul_aide_logement_in:CalculAideLogementIn) -> Calcul
         else:
             raise NoValue(loc[5])
     ineligibilite_deja_percu = (Option(CatalaTuple(ineligibilite_deja_percu__1, loc[1])))
-    if (date_demenagement.__add__(Duration((0,3,0)), dates.DateRounding.AbortOnRound, loc[6]) < date_demande):
+    if (date_demenagement.__add__(Duration((0,3,0)), DateRounding.AbortOnRound, loc[6]) < date_demande):
         if ineligibilite_deja_percu.value is not None:
             ineligibilite_demande_tardive__1 = (ineligibilite_deja_percu.value[0])
         else:
@@ -159,11 +159,11 @@ def calcul_aide_logement(calcul_aide_logement_in:CalculAideLogementIn) -> Calcul
                 else:
                     pourcentage = (Integer(0))
     aide_sans_cumul = (Option(CatalaTuple(money_fr.max((montant_debourse - montant_pris_en_charge_par_autre_organisme), Money('0.00')), loc[2])))
-    if (ineligibilite_demande_tardive.length() > Integer(0)):
+    if (len(ineligibilite_demande_tardive) > 0):
         aide_base__1 = (Option(CatalaTuple(Money('0.00'), loc[10])))
     else:
         aide_base__1 = (Option(None))
-    if (ineligibilite_demande_tardive.length() == Integer(0)):
+    if (len(ineligibilite_demande_tardive) == 0):
         if aide_sans_cumul.value is not None:
             aide_base__3 = (aide_sans_cumul.value[0])
         else:

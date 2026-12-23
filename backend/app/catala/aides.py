@@ -11,6 +11,7 @@ from app.catala.generated.Sejour_specialise import CalculSejourSpecialiseIn, cal
 from app.catala.generated.Sejour_gite import CalculSejourGiteIn, calcul_sejour_gite
 from app.catala.generated.Trousseau_neige import CalculTrousseauNeigeIn, calcul_trousseau_neige
 from app.catala.generated.Sejour_maison_repos import CalculSejourReposIn, calcul_sejour_repos
+from app.catala.generated.Aide_logement import CalculAideLogementIn, calcul_aide_logement
 from app.catala.generated.catala_runtime import Option
 from app.model import Menage, FoyerFiscal, Trajet, Response, Centimes
 from app.catala.utils import to_menage_cat, to_personne_cat_list, to_money_cat, to_trajet_cat, cat_enum_to_string, to_date_cat, to_date_list_cat, to_integer_cat, from_date_cat, from_versement_cat, to_decimal_cat, to_bool_cat
@@ -289,6 +290,35 @@ def get_catala_sejour_maison_repos(prescription_medicale: bool, etablissement_ag
             "duree_eligible": str(result.duree_eligible),
             "enfants_eligibles": [from_date_cat(d) for d in result.enfants_eligibles],
             "taux_jour": str(Centimes(valeur=result.taux_jour)),
+            "aide": str(value)
+        }
+    )
+
+def get_catala_aide_logement(date_demande: date, date_demenagement: date, date_demande_precedente: date | None, montant_debourse: Centimes, montant_pris_en_charge_par_autre_organisme: Centimes, jeune_menage: bool, inclus_personne_en_situation_de_handicap: bool, nb_membres_du_foyer: int, dont_personnes_a_charge: int, revenu_fiscal_reference: Centimes) -> Response[Centimes]:
+    from app.catala.generated.catala_runtime import Option
+
+    date_demande_precedente_in = Option(to_date_cat(date_demande_precedente)) if date_demande_precedente else Option(None)
+
+    result = calcul_aide_logement(
+        CalculAideLogementIn(
+            date_demande_in=to_date_cat(date_demande),
+            date_demenagement_in=to_date_cat(date_demenagement),
+            date_demande_precedente_in=date_demande_precedente_in,
+            montant_debourse_in=to_money_cat(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme_in=to_money_cat(montant_pris_en_charge_par_autre_organisme),
+            jeune_menage_in=to_bool_cat(jeune_menage),
+            inclus_personne_en_situation_de_handicap_in=to_bool_cat(inclus_personne_en_situation_de_handicap),
+            nb_membres_du_foyer_in=to_integer_cat(nb_membres_du_foyer),
+            dont_personnes_a_charge_in=to_integer_cat(dont_personnes_a_charge),
+            revenu_fiscal_reference_in=to_money_cat(revenu_fiscal_reference)
+        )
+    )
+    value = Centimes(valeur=result.aide)
+    return Response(
+        value=value,
+        explanation={
+            "ineligibilite": str(list(map(cat_enum_to_string, result.ineligibilite))),
+            "pourcentage": str(result.pourcentage),
             "aide": str(value)
         }
     )

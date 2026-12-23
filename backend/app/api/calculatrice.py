@@ -456,3 +456,36 @@ def read_sejour_maison_repos(
         sentry_sdk.capture_exception(e)
         logger.exception(e)
         return Response(value="Une erreur est survenue", explanation=properties.error_contact)
+
+
+@router.get("/aide_logement")
+def read_aide_logement(
+    date_demande: date,
+    date_demenagement: date,
+    montant_debourse: int,
+    jeune_menage: bool,
+    inclus_personne_en_situation_de_handicap: bool,
+    nb_membres_du_foyer: int,
+    dont_personnes_a_charge: int,
+    revenu_fiscal_reference: int,
+    date_demande_precedente: date | None = None,
+    montant_pris_en_charge_par_autre_organisme: int = 0
+) -> Response:
+    try:
+        response = get_aide_logement(
+            date_demande=date_demande,
+            date_demenagement=date_demenagement,
+            date_demande_precedente=date_demande_precedente,
+            montant_debourse=Centimes.from_euros_int(montant_debourse),
+            montant_pris_en_charge_par_autre_organisme=Centimes.from_euros_int(montant_pris_en_charge_par_autre_organisme),
+            jeune_menage=jeune_menage,
+            inclus_personne_en_situation_de_handicap=inclus_personne_en_situation_de_handicap,
+            nb_membres_du_foyer=nb_membres_du_foyer,
+            dont_personnes_a_charge=dont_personnes_a_charge,
+            revenu_fiscal_reference=Centimes.from_euros_int(revenu_fiscal_reference)
+        )
+        return Response(value=str(response.value), explanation=response.explanation, formatted_explanation=response.formatted_explanation)
+    except Exception as e:
+        sentry_sdk.capture_exception(e)
+        logger.exception(e)
+        return Response(value="Une erreur est survenue", explanation=properties.error_contact)
