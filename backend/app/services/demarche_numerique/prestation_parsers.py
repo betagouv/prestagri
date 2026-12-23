@@ -115,3 +115,30 @@ def parse_data_for_sejour_loisir_sans_hebergement_data(raw_prestation: Any, raw_
         "montant_debourse": Centimes.from_euros_int(int(get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_MONTANT_DEBOURSE_SEJOUR).value)),
         "centre_agree": to_bool(get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_CENTRE_AGREE).value),
     }
+
+
+def parse_data_for_centre_vacances_data(raw_prestation: Any, raw_dn_dossier: Any) -> Any:
+    menage = Menage(
+        beneficiaire_porteur_handicap=to_bool(get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_ENFANT_PORTEUR_HANDICAP).value),
+        garde_alternee=to_bool(get_champ_by_label(raw_dn_dossier["champs"], ChampLabel.LABEL_ENFANT_GARDE_ALTERNEE).value),
+        parent_isole=to_bool(get_champ_by_label(raw_dn_dossier["champs"], ChampLabel.LABEL_PARENT_ISOLE).value),
+        outre_mer=to_bool(get_champ_by_label(raw_dn_dossier["champs"], ChampLabel.LABEL_OUTRE_MER).value),
+        membres=[FoyerFiscal(
+            revenu=Centimes.from_euros_int(int(get_champ_by_label(raw_dn_dossier["champs"], ChampLabel.LABEL_REVENU_FISCAL).value)),
+            personnes=int(get_champ_by_label(raw_dn_dossier["champs"], ChampLabel.LABEL_AVIS_IMPOTS_DEPENDANTS).value or "0")
+        )]
+    )
+
+    duree_deja_prise_en_charge_value = get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_DUREE_DEJA_PRISE_EN_CHARGE).value
+    montant_pris_en_charge_value = get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_MONTANT_PRISE_EN_CHARGE_AUTRE_ORGANISME).value
+
+    return {
+        "menage": menage,
+        "date_naissance": parse_date(get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_NAISSANCE_ENFANT).value),
+        "date_debut_sejour": parse_date(get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_DATE_DEBUT_SEJOUR).value),
+        "duree_sejour": int(get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_DUREE_SEJOUR).value),
+        "duree_deja_prise_en_charge": int(duree_deja_prise_en_charge_value) if duree_deja_prise_en_charge_value != MISSING_DATA else 0,
+        "montant_debourse": Centimes.from_euros_int(int(get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_MONTANT_DEBOURSE_SEJOUR).value)),
+        "montant_pris_en_charge_par_autre_organisme": Centimes.from_euros_int(int(montant_pris_en_charge_value)) if montant_pris_en_charge_value != MISSING_DATA else Centimes.from_euros_int(0),
+        "centre_agree": to_bool(get_champ_by_label(raw_prestation["champs"], ChampLabel.LABEL_CENTRE_AGREE).value),
+    }

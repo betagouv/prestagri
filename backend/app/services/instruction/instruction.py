@@ -5,7 +5,7 @@ from typing import Any, List, Dict, Tuple
 
 from app.services.demarche_numerique import get_dn_dossier, create_dn_annotations, fill_dn_short_text, fill_dn_simple_choice, fill_dn_long_text
 from app.model import DNDossier, Annotation, Prestation, Centimes, Response, PrestationType
-from .prestations import compute_aide_scolarite, compute_aide_handicap_moins_20ans, compute_aide_hebergement_sans_sejour
+from .prestations import compute_aide_scolarite, compute_aide_handicap_moins_20ans, compute_aide_hebergement_sans_sejour, compute_centre_vacances
 
 
 def prefill_dossier_annotations(dossier_number: str) -> Any:
@@ -46,6 +46,8 @@ def fill_annotations(dossier_id: str, prestations: List[Prestation], annotations
                 response = compute_aide_handicap_moins_20ans(prestation)
             case PrestationType.SEJOUR_LOISIR_SANS_HEBERGEMENT.value:
                 response = compute_aide_hebergement_sans_sejour(prestation)
+            case PrestationType.CENTRE_VACANCES.value:
+                response = compute_centre_vacances(prestation)
 
         fill_dn_short_text(dossier_id, annotation.simulation_QF.id, str(response.explanation["quotient_familial"]))
         fill_dn_short_text(dossier_id, annotation.simulation_montant.id, str(response.value))

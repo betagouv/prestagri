@@ -56,4 +56,8 @@ class ChampLabel(Enum):
     LABEL_DATE_DEBUT_SEJOUR = "Date de début du séjour"
     LABEL_DUREE_SEJOUR = "Durée du séjour (en jours)"
     LABEL_MONTANT_DEBOURSE_SEJOUR = "Montant déboursé pour le séjour (en euros)"
-    LABEL_CENTRE_AGREE = "Le centre est-il agréé ?"
+    LABEL_CENTRE_AGREE = "Le centre est-il agréé par le ministère de l'Éducation Nationale ?"
+
+    # Prestation Centre de Vacances avec Hébergement
+    LABEL_DUREE_DEJA_PRISE_EN_CHARGE = "Nombre de jours déjà pris en charge cette année civile"
+    LABEL_MONTANT_PRISE_EN_CHARGE_AUTRE_ORGANISME = "Montant pris en charge par un autre organisme (en euros)"

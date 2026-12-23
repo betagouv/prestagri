@@ -75,15 +75,19 @@ def parse_prestation(prestations: List[Any], dossier: Any) -> List[Prestation]:
             parse_data_for_aide_scolarite_data,
             parse_data_for_enfant_handicap_data,
             parse_data_for_sejour_loisir_sans_hebergement_data,
+            parse_data_for_centre_vacances_data,
         )
         from app.model import PrestationType
 
-        if prestation.type == PrestationType.AIDE_SCOLARITE.value:
-            prestation.calcul_data = parse_data_for_aide_scolarite_data(p, dossier)
-        if prestation.type == PrestationType.ENFANT_HANDICAP.value:
-            prestation.calcul_data = parse_data_for_enfant_handicap_data(p)
-        if prestation.type == PrestationType.SEJOUR_LOISIR_SANS_HEBERGEMENT.value:
-            prestation.calcul_data = parse_data_for_sejour_loisir_sans_hebergement_data(p, dossier)
+        match prestation.type:
+            case PrestationType.AIDE_SCOLARITE.value:
+                prestation.calcul_data = parse_data_for_aide_scolarite_data(p, dossier)
+            case PrestationType.ENFANT_HANDICAP.value:
+                prestation.calcul_data = parse_data_for_enfant_handicap_data(p)
+            case PrestationType.SEJOUR_LOISIR_SANS_HEBERGEMENT.value:
+                prestation.calcul_data = parse_data_for_sejour_loisir_sans_hebergement_data(p, dossier)
+            case PrestationType.CENTRE_VACANCES.value:
+                prestation.calcul_data = parse_data_for_centre_vacances_data(p, dossier)
         result.append(prestation)
     return result
 
